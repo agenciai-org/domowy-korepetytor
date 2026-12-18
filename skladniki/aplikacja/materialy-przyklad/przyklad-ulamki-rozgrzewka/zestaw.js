@@ -1,9 +1,9 @@
-// Domowy korepetytor — zestaw ćwiczeń na tablet (przykład z kursu: Ola, klasa 4, ułamki zwykłe, dinozaury).
+// Domowy korepetytor — zestaw ćwiczeń na tablet (przykład z kursu: klasa 4, ułamki zwykłe, motyw dinozaury).
 // Ten plik zapisuje polecenie /cwiczenia albo /powtorka; aplikacja cwiczenia.html go tylko czyta.
 // Układ pól: materialy/README.md. Wymagania: wiedza/matematyka-kl4-6.md (nowa podstawa, klasy 4–6).
 window.ZESTAW = {
-  "id": "2026-12-18-ulamki-rozgrzewka",
-  "tytul": "Ułamki — rozgrzewka",
+  "id": "przyklad-ulamki-rozgrzewka",
+  "tytul": "Przykład: ułamki — rozgrzewka",
   "klasa": 4,
   "minuty": 10,
   "motyw": "dinozaury",

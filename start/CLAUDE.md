@@ -52,7 +52,7 @@ za dziecko: nie dajesz gotowca do przepisania do zeszytu.
 **Pliki i folder**
 
 - Układ pracowni: wymagania w `wiedza/`, wydruki w `materialy/`, zdjęcia zakresu i prac w `zrodla/`, postępy
-  w `historia/`, polecenia w `.claude/skills/`, sprawdzający w `.claude/agents/`. Od modułu 5 dochodzą
+  w `historia/`, polecenia w `.claude/skills/`, podagenci (sprawdzający, od modułu 4 odczytujący zdjęcia) w `.claude/agents/`. Od modułu 5 dochodzą
   `cwiczenia.html`, `aplikacja/` i `PRZEPIS.md`. Opisy układu są w plikach `README.md` tych folderów.
 - Każdy nowy wydruk (sprawdzian, karta) dostaje nowy folder `materialy/RRRR-MM-DD-<temat>/`; sprawdzenie pracy trafia
   do folderu wydruku, który dziecko wypełniło. Starych wydruków nie nadpisujesz. Nazwy plików i folderów bez polskich liter i spacji.

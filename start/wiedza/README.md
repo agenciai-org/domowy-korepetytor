@@ -79,7 +79,8 @@ Uwaga: wymagania są dla klas 4–6 razem; co jest w klasie 4, mówi szkoła (za
   klasy 4–6, dział 1, punkt 1), `PRZ-4-6.2.3` (przyroda, klasy 4–6, dział 2, punkt 3). W starej podstawie
   działy mają numery rzymskie: `MAT-7-8.IV.2`. Kody: `MAT` matematyka, `PRZ` przyroda, `POL`
   język polski, `ANG` język angielski, `EW` edukacja wczesnoszkolna; inny przedmiot: trzy pierwsze litery nazwy.
-  Numeracji z aktu nie zmieniasz. Podpunkt aktu (a, b, c) dopisz do numeru: `MAT-4-6.1.2.a`.
+  Numeracji z aktu nie zmieniasz. Punkt z podpunktami a), b), c)… to jeden wpis: identyfikator bez litery, cytat obejmuje
+  cały punkt razem z podpunktami (np. `MAT-4-6.1.28`). Na wydruku możesz wskazać podpunkt słowami („podpunkt b”).
 - **cytat**: dosłowny i w całości, w cudzysłowie „…”. Przed cytatem nie dopisuj słowa „Uczeń”, chyba że jest w punkcie.
 - **po ludzku**, **typowe błędy**, **typy zadań**: to wiedza Claude'a, pisana prosto, dla rodzica. Gdy nie wiesz,
   wpisz „—” i powiedz o tym.

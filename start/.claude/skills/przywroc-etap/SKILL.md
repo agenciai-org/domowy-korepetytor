@@ -9,7 +9,7 @@ argument-hint: "[1 | 2 | 3 | 4 | gotowe]"
 Repozytorium kursu (publiczne, bez konta): https://github.com/agenciai-org/domowy-korepetytor. Plik ZIP:
 https://github.com/agenciai-org/domowy-korepetytor/archive/refs/heads/main.zip – w środku folder
 `domowy-korepetytor-main/`, a w nim `start/` i `etapy/etap-1/` … `etapy/etap-4/`, `etapy/gotowe/`. Etap to stan
-pracowni po module: `.claude/skills/` (polecenia), `.claude/agents/` (sprawdzający), `wiedza/` (pliki wymagań),
+pracowni po module: `.claude/skills/` (polecenia), `.claude/agents/` (podagenci: sprawdzający od etapu 2, odczytujący zdjęcia od etapu 4), `wiedza/` (pliki wymagań),
 a w `gotowe` także `cwiczenia.html`, `aplikacja/`, `PRZEPIS.md` i `materialy-przyklad/` (przykładowy zestaw).
 
 Zasady:
@@ -23,7 +23,7 @@ Zasady:
   pracowni, tak jak w nazwie kopii z `/kopia`).
 - Nie ruszasz: `CLAUDE.md` (zasady i karta dziecka), `materialy/` (wydruki), `zrodla/` (zdjęcia), `historia/`
   (postępy) ani plików, które już są w `wiedza/`. Do `wiedza/` tylko dokładasz brakujące pliki.
-- Poleceń i sprawdzającego rodzica nie ruszasz. Wzorcowe wstawiasz tylko wtedy, gdy rodzic nie ma swojego o tej
+- Poleceń i podagentów rodzica (np. własnego sprawdzającego) nie ruszasz. Wzorcowe wstawiasz tylko wtedy, gdy rodzic nie ma swojego o tej
   nazwie. Gdy ma, jego zostaje, a wzorcowe odkładasz do porównania w `wzorcowe-do-porownania` tego samego folderu
   w `Kopie-korepetytora`. Wyjątek: polecenie, które jest dokładnie wzorcowym z zestawu albo z wcześniejszego etapu
   (rodzic go nie zmieniał), podmieniasz na wersję z tego etapu, a starą odkładasz.
@@ -41,7 +41,7 @@ Rozpoznaj etap: „1”, „etap 1”, „pierwszy”, „po module 1” → `et
 1. Etap 1 – po module 1: plik wymagań z matematyki (klasy 4–6)
 2. Etap 2 – po module 2: sprawdzający, polecenie /sprawdzian i plik wymagań z przyrody
 3. Etap 3 – po module 3: polecenie /cwiczenia
-4. Etap 4 – po module 4: /sprawdz-prace, /postepy i /powtorka
+4. Etap 4 – po module 4: /sprawdz-prace (z podagentem, który odczytuje zdjęcie pracy), /postepy i /powtorka
 5. Gotowe – po module 5: aplikacja ćwiczeń na tablet z przykładowym zestawem
 
 Każdy etap zawiera też wszystko z wcześniejszych.
@@ -50,7 +50,8 @@ Każdy etap zawiera też wszystko z wcześniejszych.
 
 Powiedz krótko:
 
-- **Dodam** polecenia, sprawdzającego i pliki wymagań z etapu N, których jeszcze nie masz.
+- **Dodam** polecenia, podagentów (sprawdzającego, od etapu 4 też odczytującego zdjęcia) i pliki wymagań z etapu N,
+  których jeszcze nie masz.
 - **Twoje polecenia** o tych samych nazwach zostają bez zmian; wzorcowe odłożę obok, w `Kopie-korepetytora`, do
   porównania. Polecenie, które jest wzorcowym z wcześniejszego etapu i go nie zmieniałeś, podmienię na nowsze.
 - Tylko przy „gotowe”: **podmienię** aplikację ćwiczeń (`cwiczenia.html`, folder `aplikacja/`) i plan budowy
@@ -95,7 +96,7 @@ Usuń folder tymczasowy (tylko ten, który utworzyłeś):
 
 - Tylko przy „gotowe”: otwórz aplikację w przeglądarce systemowej, nie w podglądzie aplikacji (Windows:
   `Invoke-Item -LiteralPath 'cwiczenia.html'`, Mac: `open cwiczenia.html`). Zapytaj rodzica, czy widzi ćwiczenia.
-- Podsumowanie po polsku, według wypisu z kroku 5: który etap wstawiony; co dodane (polecenia, sprawdzający, pliki
+- Podsumowanie po polsku, według wypisu z kroku 5: który etap wstawiony; co dodane (polecenia, podagenci, pliki
   wymagań); które Twoje polecenia zostały bez zmian i gdzie leżą wzorcowe do porównania (porównać je możesz prośbą
   „porównaj moje polecenie sprawdzian ze wzorcowym”); nazwa pliku kopii i folder z poprzednią wersją (oba
   w `Kopie-korepetytora`); co zostało nietknięte (karta dziecka, wydruki, zdjęcia, historia, Twoje pliki wymagań).

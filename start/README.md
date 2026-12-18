@@ -18,7 +18,7 @@ na początku każdej rozmowy.
 | Co | Po co |
 |---|---|
 | `CLAUDE.md` | zasady pracy dla Claude'a i karta dziecka |
-| `.claude/` | polecenia, a później sprawdzający (folder z kropką na początku nazwy; na Macu jest ukryty: pokażesz go skrótem Cmd+Shift+kropka) |
+| `.claude/` | polecenia, a później podagenci: sprawdzający i odczytujący zdjęcia (folder z kropką na początku nazwy; na Macu jest ukryty: pokażesz go skrótem Cmd+Shift+kropka) |
 | `wiedza/` | wymagania z podstawy programowej: czego szkoła naprawdę wymaga w danej klasie |
 | `materialy/` | wydruki: każda sprawa w osobnym folderze z datą (sprawdzian, klucz, karty, sprawdzenie pracy) |
 | `zrodla/` | zdjęcia zakresu od nauczyciela i wypełnionych prac (oryginały, nic ich nie zmienia; zostają na komputerze) |
@@ -26,7 +26,8 @@ na początku każdej rozmowy.
 | `README.md` | ten plik |
 
 W trakcie kursu dojdą: sprawdzający (drugi Claude, który rozwiązuje wydruk bez klucza), Twoje polecenia
-`/sprawdzian` i `/cwiczenia`, a w module 5 aplikacja ćwiczeń na tablet (`cwiczenia.html`, `aplikacja/`, `PRZEPIS.md`).
+`/sprawdzian` i `/cwiczenia`, w module 4 dodatki (`/sprawdz-prace` z odczytującym zdjęcia, `/postepy`, `/powtorka`),
+a w module 5 aplikacja ćwiczeń na tablet (`cwiczenia.html`, `aplikacja/`, `PRZEPIS.md`).
 
 ## Polecenia
 

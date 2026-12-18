@@ -35,7 +35,8 @@ pierwszym wpisie.
 ```
 
 Wynik z tabletu (wklejony „Kopiuj wyniki” albo odczytany ze zrzutu ekranu) zapisujesz tak samo, z dopiskiem
-„tablet” i nazwą zestawu.
+„tablet” i nazwą zestawu. „dobrze za 2. razem” liczysz jako dobrze, z uwagą „z podpowiedzią”; „nie zrobione” nie
+liczysz wcale (układ wyników: `materialy/README.md`, „Wyniki z tabletu”).
 
 ## Dla Claude'a: zasady stanu
 

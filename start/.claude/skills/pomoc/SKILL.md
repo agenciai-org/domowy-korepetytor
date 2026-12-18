@@ -9,7 +9,8 @@ description: Pokazuje polecenia tej pracowni z przykładami i podpowiada, co zro
 
 Sprawdź folder `.claude/skills/`: każdy podfolder z plikiem `SKILL.md` to jedno polecenie. Jego nazwa to pole `name`
 z nagłówka `SKILL.md`, a gdy go nie ma – nazwa podfolderu. Pokaż tylko te polecenia – nie dopisuj poleceń, których tu
-nie ma. Sprawdź też, czy jest sprawdzający (`.claude/agents/sprawdzajacy.md`).
+nie ma. Sprawdź też podagentów w `.claude/agents/`: sprawdzający (`sprawdzajacy.md`) i odczytujący zdjęcia prac
+(`odczytujacy.md`, od modułu 4).
 
 ## Krok 2. Tabela w dwóch częściach
 

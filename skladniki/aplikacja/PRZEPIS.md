@@ -56,7 +56,7 @@ czy dobrze.
   listy albo pliku zestawu, pokazuje dziecku prosty komunikat, a rodzicowi podpowiedź, co napisać Claude'owi;
 - na końcu zestawu ekran „Brawo!” z przyciskami „Jeszcze raz” i „Inne ćwiczenia”.
 
-**Dane:** przykładowy zestaw „Ułamki — rozgrzewka” w `materialy/2026-12-18-ulamki-rozgrzewka/zestaw.js` (10 zadań
+**Dane:** przykładowy zestaw „Przykład: ułamki — rozgrzewka” w `materialy/przyklad-ulamki-rozgrzewka/zestaw.js` (10 zadań
 wszystkich typów) i lista w `materialy/zestawy.js`. Zestaw ustawia `window.ZESTAW` z polami `id`, `tytul`, `klasa`,
 `minuty`, `motyw` i `zadania`; każde zadanie ma `id` (Z1, Z2…), `typ`, `wymaganie` (identyfikator z `wiedza/`),
 `polecenie` i `wyjasnienie`, a do tego pola swojego typu: `opcje` i `poprawna` (numer od 0), `rodzaj` i `odpowiedzi`,
