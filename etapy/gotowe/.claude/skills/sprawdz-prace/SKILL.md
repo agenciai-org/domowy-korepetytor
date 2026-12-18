@@ -48,7 +48,8 @@ do odczytu według `zdjecie.md`. Każda strona osobno.
 
 Uruchom podagenta `odczytujacy` (narzędzie Agent). Nie widzi tej rozmowy; nie podawaj mu klucza ani odpowiedzi:
 
-> Odczytaj pracę ze zdjęć. Zdjęcia: `robocze/strona-1.jpg`, `robocze/strona-2.jpg`. Wydruk:
+> Odczytaj pracę ze zdjęć. Zdjęcia: `robocze/sprawdzenie/strona-1.jpg`,
+> `robocze/sprawdzenie/strona-2.jpg`. Wydruk:
 > `materialy/<sprawa>/sprawdzian.html`. Nie otwieraj `klucz.html`, `odpowiedzi.html`, `kontrola.md` ani `zestaw.js`.
 > Zwróć wynik w swoim stałym układzie.
 
@@ -93,4 +94,4 @@ i luki `[?]` liczysz dopiero po decyzji rodzica. Folderu albo plików nie ma: ut
    liczby punktów). Po odpowiedziach popraw część „Tylko dla rodzica” i historię.
 4. W `prace.md` są mniej niż trzy wcześniejsze wpisy: przypomnij „Sprawdź też sam tę pracę z kluczem i porównaj
    z moim wynikiem. Tak sprawdzisz, czy możesz mi ufać przy tym przedmiocie.”
-5. Są błędy: zaproponuj `/powtorka`. Na koniec posprzątaj `robocze/` (`zdjecie.md`, punkt 3).
+5. Są błędy: zaproponuj `/powtorka`. Na koniec posprzątaj `robocze/sprawdzenie/` (`zdjecie.md`, punkt 3).

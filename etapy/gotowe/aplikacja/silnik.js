@@ -298,12 +298,13 @@
       .replace(/[.!]+$/, "").trim();
   }
 
-  // Liczba: przecinek = kropka, „3 / 4” = „3/4”, „½” = „1/2”, „1 000” = „1000”, „0,50” = „0,5”.
+  // Liczba: kropka na końcu bez znaczenia, przecinek = kropka, „3 / 4” = „3/4”, „½” = „1/2”, „1 000” = „1000”, „0,50” = „0,5”.
   // Ułamków NIE liczymy (6/8 to nie 3/4) — dopuszczalne zapisy podaje zestaw w „odpowiedzi”.
   function normalizujLiczbe(s) {
     let t = tekst(s)
       .replace(/[\u00BC-\u00BE\u2150-\u215E]/g, function (z) { return " " + z.normalize("NFKC") + " "; })
       .normalize("NFKC").toLowerCase()
+      .trim().replace(/[.!]+$/, "")   // kropka na końcu (iPad dopisuje ją po dwóch spacjach): „6.” = „6”, „0,5.” = „0,5”
       .replace(/[\u2044\u2215]/g, "/")
       .replace(/[\u2212\u2013]/g, "-")
       .replace(/,/g, ".")

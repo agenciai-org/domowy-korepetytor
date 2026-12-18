@@ -8,9 +8,11 @@ Co robi polecenie:
 - `.claude/skills/<polecenie>` i `.claude/agents/<plik>` z etapu: gdy rodzic takiego nie ma → dodaje; gdy ma takie
   samo → nic; gdy ma wzorcowe z zestawu albo z wcześniejszego etapu (niezmienione) → odkłada je do „Poprzedniej
   wersji” i wstawia nowsze; gdy ma własne → zostawia, a wzorcowe kopiuje do `wzorcowe-do-porownania`.
-- `wiedza/`: dokłada tylko pliki, których brak. Istniejących nie zmienia.
+- `wiedza/`: dokłada tylko pliki, których brak. Istniejących nie zmienia; gdy plik rodzica o tej samej nazwie różni
+  się od gotowego, gotowy kopiuje do `wzorcowe-do-porownania/wiedza/` i wypisuje „Twoj plik zostaje”.
 - Tylko `gotowe`: przenosi `cwiczenia.html`, `aplikacja/` i `PRZEPIS.md` do „Poprzedniej wersji” i wstawia te
-  z etapu; gdy nie ma `materialy/zestawy.js`, dokłada przykładowy zestaw z `materialy-przyklad/` (bez nadpisywania).
+  z etapu (takich samych jak w etapie nie rusza); gdy nie ma `materialy/zestawy.js`, dokłada przykładowy zestaw
+  z `materialy-przyklad/` (bez nadpisywania).
 - `CLAUDE.md`, `materialy/` (poza przykładowym zestawem), `zrodla/` i `historia/` zostają nietknięte.
 
 Mac:
@@ -48,12 +50,18 @@ else
   if [ -d "$E/wiedza" ]; then
     (cd "$E/wiedza" && find . -type f) | while IFS= read -r f; do
       f="${f#./}"
-      [ -e "wiedza/$f" ] || { mkdir -p "wiedza/$(dirname "$f")" && cp "$E/wiedza/$f" "wiedza/$f" && echo "Dodany plik wymagan: wiedza/$f"; }
+      if [ ! -e "wiedza/$f" ]; then
+        mkdir -p "wiedza/$(dirname "$f")" && cp "$E/wiedza/$f" "wiedza/$f" && echo "Dodany plik wymagan: wiedza/$f"
+      elif ! cmp -s "$E/wiedza/$f" "wiedza/$f"; then
+        mkdir -p "$K/wzorcowe-do-porownania/wiedza/$(dirname "$f")" && cp "$E/wiedza/$f" "$K/wzorcowe-do-porownania/wiedza/$f" &&
+          echo "Twoj plik zostaje: wiedza/$f; gotowy do porownania: $K/wzorcowe-do-porownania/wiedza/$f"
+      fi
     done
   fi
   if [ "$ETAP" = gotowe ]; then
     for x in cwiczenia.html aplikacja PRZEPIS.md; do
       [ -e "$E/$x" ] || { echo "W etapie nie ma: $x"; continue; }
+      if [ -e "$x" ] && diff -rq "$E/$x" "$x" >/dev/null 2>&1; then continue; fi   # taki sam jak w etapie
       if [ -e "$x" ]; then odloz "$x" || continue; fi
       cp -R "$E/$x" "$x" && echo "Wstawione: $x"
     done
@@ -133,12 +141,18 @@ if (Test-Path -LiteralPath $W) {
     if (-not (Test-Path -LiteralPath $cel)) {
       New-Item -ItemType Directory -Force -Path (Split-Path $cel -Parent) | Out-Null
       Copy-Item -LiteralPath $f.FullName -Destination $cel; "Dodany plik wymagan: $cel"
+    } elseif ((Get-FileHash -LiteralPath $f.FullName).Hash -ne (Get-FileHash -LiteralPath $cel).Hash) {
+      $wz = Join-Path $K "wzorcowe-do-porownania\$cel"
+      New-Item -ItemType Directory -Force -Path (Split-Path $wz -Parent) | Out-Null
+      Copy-Item -LiteralPath $f.FullName -Destination $wz
+      "Twoj plik zostaje: $cel; gotowy do porownania: $wz"
     }
   }
 }
 if ($etap -eq 'gotowe') {
   foreach ($x in 'cwiczenia.html', 'aplikacja', 'PRZEPIS.md') {
     if (-not (Test-Path -LiteralPath (Join-Path $E $x))) { "W etapie nie ma: $x"; continue }
+    if (TakieSame (Join-Path $E $x) $x) { continue }   # taki sam jak w etapie
     if (Test-Path -LiteralPath $x) { Odloz $x }
     Copy-Item -LiteralPath (Join-Path $E $x) -Destination $x -Recurse; "Wstawione: $x"
   }

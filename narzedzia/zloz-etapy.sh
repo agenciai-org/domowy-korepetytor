@@ -9,7 +9,8 @@
 # Działa na Macu (bash 3.2) i w Linuksie; używa tylko cp, find, diff, cmp, mktemp, grep.
 #
 # Umowa z /przywroc-etap (start/.claude/skills/przywroc-etap/wstawienie.md):
-#   etap = .claude/skills/*, .claude/agents/*, wiedza/ (pliki wymagań i wyciąg z aktu w wiedza/zrodla/),
+#   etap = .claude/skills/*, .claude/agents/*, wiedza/ (pliki wymagań i wyciągi z aktu tylko ich przedmiotów
+#   w wiedza/zrodla/nowa/kl4-8/; pełna biblioteka wyciągów zostaje w repo),
 #   a w etapie gotowe także cwiczenia.html, aplikacja/, PRZEPIS.md i materialy-przyklad/ (przykładowy zestaw).
 #   Etapy są narastające. Bez CLAUDE.md, README.md pracowni, materialy/, zrodla/ i historia/ kursanta.
 
@@ -77,11 +78,13 @@ zloz() {   # $1 = folder docelowy (powstaje od nowa)
 
   # etap-1: start (polecenia, wiedza/README.md) + matematyka i jej wyciąg z aktu
   e="$cel/etap-1"
-  mkdir -p "$e/.claude" "$e/wiedza/zrodla"
+  # wiedza/zrodla/: w etapach tylko wyciągi przedmiotów etapu (pełna biblioteka zostaje w repo: README, „tekst podstawy”)
+  mkdir -p "$e/.claude" "$e/wiedza/zrodla/nowa/kl4-8"
   cp -R start/.claude/skills "$e/.claude/skills"
   cp start/wiedza/README.md "$e/wiedza/README.md"
   cp wiedza/matematyka-kl4-6.md "$e/wiedza/"
-  cp wiedza/zrodla/README.md wiedza/zrodla/matematyka.txt "$e/wiedza/zrodla/"
+  cp wiedza/zrodla/README.md "$e/wiedza/zrodla/"
+  cp wiedza/zrodla/nowa/kl4-8/matematyka.txt "$e/wiedza/zrodla/nowa/kl4-8/"
 
   # etap-2: + sprawdzający, /sprawdzian, przyroda i jej wyciąg z aktu
   cp -R "$cel/etap-1" "$cel/etap-2"; e="$cel/etap-2"
@@ -89,7 +92,7 @@ zloz() {   # $1 = folder docelowy (powstaje od nowa)
   cp skladniki/sprawdzian/.claude/agents/sprawdzajacy.md "$e/.claude/agents/"
   cp -R skladniki/sprawdzian/.claude/skills/sprawdzian "$e/.claude/skills/sprawdzian"
   cp wiedza/przyroda-kl4-6.md "$e/wiedza/"
-  cp wiedza/zrodla/przyroda.txt "$e/wiedza/zrodla/"
+  cp wiedza/zrodla/nowa/kl4-8/przyroda.txt "$e/wiedza/zrodla/nowa/kl4-8/"
 
   # etap-3: + /cwiczenia
   cp -R "$cel/etap-2" "$cel/etap-3"; e="$cel/etap-3"

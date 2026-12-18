@@ -1,7 +1,7 @@
 # Przyroda — klasy 4–6 (szkoła podstawowa)
 
 Podstawa programowa: nowa, Dz.U. 2026 poz. 378 (zmiana: Dz.U. 2026 poz. 958 — przyrody nie zmienia), obowiązuje w klasie 4 od 1.09.2026
-Źródło: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000378 i https://api.sejm.gov.pl/eli/acts/DU/2026/378/text.pdf (tekst pobrany 2026-11-11; załącznik nr 2, część „PRZYRODA”, s. 181–192 PDF; wyciąg: `wiedza/zrodla/przyroda.txt`)
+Źródło: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000378 i https://api.sejm.gov.pl/eli/acts/DU/2026/378/text.pdf (tekst pobrany 2026-11-11; załącznik nr 2, część „PRZYRODA”, s. 181–192 PDF; wyciąg: `wiedza/zrodla/nowa/kl4-8/przyroda.txt`)
 Uwaga: wymagania są dla klas 4–6 razem; co jest w klasie 4, mówi szkoła (zakres od nauczyciela, zeszyt, podręcznik).
 
 Jak czytać ten plik:

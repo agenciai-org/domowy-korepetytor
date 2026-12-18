@@ -9,7 +9,7 @@ tylko wtedy, gdy w pracowni go nie ma; własnego pliku kursanta nie nadpisuje.
 |---|---|---|---|
 | `matematyka-kl4-6.md` | matematyka, klasy 4–6, nowa podstawa | 86 (6 działów) | załącznik nr 2, „MATEMATYKA”, s. 236–243 PDF |
 | `przyroda-kl4-6.md` | przyroda, klasy 4–6, nowa podstawa | 100 (6 działów) | załącznik nr 2, „PRZYRODA”, s. 181–192 PDF |
-| `zrodla/` | tekst tych dwóch części aktu, do sprawdzania cytatów | — | opis: `zrodla/README.md` |
+| `zrodla/` | tekst podstawy programowej pocięty na przedmioty (nowa i stara, klasy 1–3 i 4–8); tych dwóch plików dotyczą `zrodla/nowa/kl4-8/matematyka.txt` i `przyroda.txt` | — | opis, strony PDF, SHA-256: `zrodla/README.md` |
 
 Akt: rozporządzenie Ministra Edukacji z 11.03.2026 r., **Dz.U. 2026 poz. 378** (nowa podstawa programowa), zmienione
 rozporządzeniem z 8.07.2026 r., Dz.U. 2026 poz. 958. Zmiana nie dotyczy matematyki ani przyrody (zmienia przepisy

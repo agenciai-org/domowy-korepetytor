@@ -1,7 +1,8 @@
 # Domowy korepetytor – pracownia do kursu „Domowy korepetytor”
 
-Claude: jeśli masz pobrać zestaw startowy albo dodatki, nie klonuj repozytorium i nie rozpakowuj go w pracowni:
-postępuj według sekcji „Dla Claude'a: pobranie i zestaw startowy” albo „Dla Claude'a: dodatki” niżej.
+Claude: jeśli masz pobrać zestaw startowy, dodatki, tekst podstawy programowej albo przepis aplikacji, nie klonuj
+repozytorium i nie rozpakowuj go w pracowni: postępuj według sekcji „Dla Claude'a: …” niżej (pobranie i zestaw
+startowy, dodatki, tekst podstawy programowej, przepis aplikacji ćwiczeń).
 
 Materiały do kursu wideo „Domowy korepetytor” marki Agenci AI (agenciai.org). W kursie rodzic buduje z Claude'em
 domowego korepetytora: jednym zdaniem zamawia sprawdzian z kluczem, kartę wyjaśnienia i kartę ćwiczeń w zakresie
@@ -39,10 +40,11 @@ przyciskiem „New” na górze paska bocznego zakładki Code.
 |---|---|---|
 | `start/` | zestaw startowy: zasady pracy i karta dziecka (`CLAUDE.md`), „Przeczytaj mnie”, opisy folderów i polecenia `/start`, `/pomoc`, `/kopia`, `/przywroc-etap`, `/udostepnij`, `/wytlumacz` | początek kursu (M00-L03) |
 | `dodatki/` | polecenia `/sprawdz-prace`, `/postepy`, `/powtorka` i podagent `odczytujacy` (odczyt pracy ze zdjęcia) | moduł 4 (M04-L01) |
-| `wiedza/` | gotowe pliki wymagań z podstawy programowej (matematyka i przyroda klas 4–6) z tekstem źródłowym aktu | koło ratunkowe dla modułów 1 i 2 |
+| `wiedza/` | gotowe pliki wymagań z podstawy programowej (matematyka i przyroda klas 4–6) | koło ratunkowe dla modułów 1 i 2 |
+| `wiedza/zrodla/` | tekst podstawy programowej pocięty na przedmioty: nowa i stara podstawa, klasy 1–3 i 4–8 | moduł 1: Claude bierze stąd tekst jednego przedmiotu, zamiast czytać 365 stron aktu |
 | `etapy/` | stan pracowni po każdym module: `etap-1` … `etap-4` i `gotowe` (z aplikacją ćwiczeń na tablet) | koło ratunkowe: `/przywroc-etap 2` wstawia etap 2 |
-| `przyklady/` | zdjęcie zakresu od nauczyciela i zdjęcie wypełnionej pracy Oli (z celowymi błędami) | ćwiczenia w lekcjach |
-| `skladniki/`, `narzedzia/` | części etapów i skrypt, który z nich składa `etapy/` | tylko dla opiekunów repozytorium (niżej) |
+| `przyklady/` | zdjęcie zakresu od nauczyciela i zdjęcie wypełnionej pracy Oli z celowymi błędami (zdjęcia dojdą po próbie kursu; na razie opis w `przyklady/README.md`) | ćwiczenia w lekcjach |
+| `skladniki/`, `narzedzia/` | części etapów i skrypt, który z nich składa `etapy/` | dla opiekunów repozytorium (niżej); kursant bierze stąd tylko przepis aplikacji ćwiczeń (moduł 5) |
 
 Zestaw nie nadpisuje Twoich plików: Twoje polecenia zostają obok poleceń zestawu.
 
@@ -78,8 +80,9 @@ działają, bo leżą w `start/.claude/skills/`. Przenieś do folderu tymczasowe
 `start`, `etapy`, `dodatki`, `wiedza`, `skladniki`, `narzedzia`, `przyklady`, `LICENSE`, `README.md`; reszty nie
 ruszaj), potem uruchom blok niżej od wiersza `S=…` (Mac: razem z pierwszym wierszem `T=…`; Windows: od `$S = …`,
 razem z wierszami `$ErrorActionPreference` i `$T`) i powiedz rodzicowi, że półkę zabrałeś z pracowni i że polecenia zadziałają w nowej
-rozmowie („New”). Folder `wiedza` z klonu to gotowe pliki z repozytorium; jeśli były w nim pliki rodzica (`git
-status` pokazałby je jako nowe), zapytaj przed przeniesieniem, co z nimi zrobić.
+rozmowie („New”). Folder `wiedza` z klonu to gotowe pliki z repozytorium; zanim go przeniesiesz, sprawdź
+`git status --short wiedza`: pliki nowe (`??`) albo zmienione (`M`) to praca rodzica. Wtedy zapytaj przed
+przeniesieniem, co z nimi zrobić (po przeniesieniu blok usuwa folder tymczasowy razem z nimi).
 
 - Mac: `T="${TMPDIR:-/tmp}/korepetytor-pobrane"; rm -rf "$T" && mkdir -p "$T/domowy-korepetytor-main" && for e in .git start etapy dodatki wiedza skladniki narzedzia przyklady LICENSE README.md; do [ -e "$e" ] && mv "$e" "$T/domowy-korepetytor-main/"; done; ls -A "$T/domowy-korepetytor-main"`
 - Windows: `$T = Join-Path $env:TEMP 'korepetytor-pobrane'; if (Test-Path -LiteralPath $T) { Remove-Item -LiteralPath $T -Recurse -Force }; $D = Join-Path $T 'domowy-korepetytor-main'; New-Item -ItemType Directory -Path $D -Force | Out-Null; foreach ($e in '.git','start','etapy','dodatki','wiedza','skladniki','narzedzia','przyklady','LICENSE','README.md') { if (Test-Path -LiteralPath $e) { Move-Item -LiteralPath $e -Destination $D -Force } }; Get-ChildItem -LiteralPath $D -Force -Name`
@@ -287,9 +290,84 @@ w kroku 2; gdy rodzic miał własnego o tej nazwie, zostaje jego) i porównuje g
 powiedz to i zaproponuj `/przywroc-etap 2` (sprawdzający i `/sprawdzian`) albo `/przywroc-etap 3` (`/cwiczenia`),
 albo prośby z lekcji M02-L03 i modułu 3.
 
+Gdy przy „Twoje … zostaje” rodzic mówi, że tego polecenia nie zmieniał (np. pobrał dodatki już wcześniej, a w
+repozytorium jest nowsza wersja), zaproponuj podmianę: jego wersję przenieś do folderu z `Kopie-korepetytora`
+z wypisu, wzorcową wstaw na jej miejsce. Bez jego „tak” nic nie podmieniaj.
+
 **4. Podsumowanie.** Powiedz po polsku, które polecenia i podagenci doszli i co robi każde (jednym zdaniem), które Twoje zostały
 bez zmian i gdzie leżą wzorcowe do porównania. Powiedz wprost: nowe polecenia zadziałają w nowej rozmowie („New” na
 górze paska bocznego zakładki Code) albo po `/reload-skills` w tej rozmowie.
+
+## Dla Claude'a: tekst podstawy programowej
+
+Gdy rodzic robi plik wymagań (lekcja M01-L02) albo potrzebujesz tekstu przedmiotu, którego nie ma w
+`wiedza/zrodla/` pracowni: bierzesz **jeden plik** wyciągu z `wiedza/zrodla/` tego repozytorium. To dosłowny tekst
+podstawy programowej pocięty na przedmioty (spis plików, akt, strony PDF i sumy SHA-256: `wiedza/zrodla/README.md`
+w repozytorium). Całego aktu w PDF nie czytasz. Gotowych plików wymagań (`wiedza/*.md`) i etapów stąd nie bierzesz:
+wstawia je tylko `/przywroc-etap`.
+
+**1. Który plik.** Podstawa (nowa albo stara) z klasy dziecka i roku szkolnego (tabela w `wiedza/README.md` pracowni
+albo w `wiedza/zrodla/README.md` repozytorium), klasy `kl1-3` albo `kl4-8`, przedmiot: np. klasa 4 w 2026/27,
+matematyka → `nowa/kl4-8/matematyka.txt`; klasa 2 w 2026/27 → `stara/kl1-3/edukacja-wczesnoszkolna.txt`.
+Powiedz rodzicowi jednym zdaniem, który plik bierzesz i dlaczego.
+
+**2. Pobranie.** Pobierz i rozpakuj ZIP do folderu tymczasowego według `.claude/skills/przywroc-etap/pobranie.md`
+w pracowni (bez kopiowania do pracowni). Gdy pracownia nie ma tego pliku, użyj pierwszych wierszy bloku z sekcji
+„Dla Claude'a: pobranie i zestaw startowy” (do `Expand-Archive` / `unzip` włącznie).
+
+**3. Kopiowanie jednego pliku.** W pierwszym wierszu wpisz ścieżkę pliku z kroku 1. Blok kopiuje tylko ten plik
+(pod tą samą ścieżką w `wiedza/zrodla/`) i `README.md` wyciągów, gdy go nie ma; niczego nie nadpisuje.
+
+Mac (zsh):
+
+```sh
+P=nowa/kl4-8/matematyka.txt
+R="${TMPDIR:-/tmp}/korepetytor-pobrane/domowy-korepetytor-main/wiedza/zrodla"
+if [ ! -f "$R/$P" ]; then
+  echo "Nie ma takiego pliku: $P"; (cd "$R" && find . -name '*.txt' | sort)
+else
+  mkdir -p "wiedza/zrodla/$(dirname "$P")"
+  if [ -e "wiedza/zrodla/$P" ]; then echo "Juz jest: wiedza/zrodla/$P"; else cp "$R/$P" "wiedza/zrodla/$P" && echo "Skopiowany: wiedza/zrodla/$P"; fi
+  [ -e wiedza/zrodla/README.md ] || cp "$R/README.md" wiedza/zrodla/README.md
+  shasum -a 256 "wiedza/zrodla/$P"
+  rm -rf "${TMPDIR:-/tmp}/korepetytor-pobrane"
+fi
+```
+
+Windows (PowerShell):
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$P = 'nowa\kl4-8\matematyka.txt'
+$T = Join-Path $env:TEMP 'korepetytor-pobrane'
+$R = Join-Path $T 'domowy-korepetytor-main\wiedza\zrodla'
+if (-not (Test-Path -LiteralPath (Join-Path $R $P))) {
+  "Nie ma takiego pliku: $P"; Get-ChildItem -LiteralPath $R -Recurse -Filter '*.txt' | Select-Object -ExpandProperty FullName
+} else {
+  $cel = Join-Path 'wiedza\zrodla' $P
+  New-Item -ItemType Directory -Force -Path (Split-Path $cel -Parent) | Out-Null
+  if (Test-Path -LiteralPath $cel) { "Juz jest: $cel" } else { Copy-Item -LiteralPath (Join-Path $R $P) -Destination $cel; "Skopiowany: $cel" }
+  if (-not (Test-Path -LiteralPath 'wiedza\zrodla\README.md')) { Copy-Item -LiteralPath (Join-Path $R 'README.md') -Destination 'wiedza\zrodla\README.md' }
+  (Get-FileHash -LiteralPath $cel -Algorithm SHA256).Hash.ToLower()
+  Remove-Item -LiteralPath $T -Recurse -Force
+}
+```
+
+**4. Sprawdzenie.** Suma SHA-256 ma się zgadzać z tabelą w `wiedza/zrodla/README.md`. Potem rób plik wymagań według
+`wiedza/README.md` pracowni („Dla Claude'a: skąd tekst” i dalej).
+
+## Dla Claude'a: przepis aplikacji ćwiczeń
+
+Gdy rodzic prosi o przepis aplikacji ćwiczeń (lekcja M05-L01: „pobierz przepis aplikacji ćwiczeń z
+github.com/agenciai-org/domowy-korepetytor”): pobierz i rozpakuj ZIP do folderu tymczasowego jak w sekcji wyżej
+(krok 2) i skopiuj do głównego folderu pracowni **tylko** plik `skladniki/aplikacja/PRZEPIS.md` jako `PRZEPIS.md`.
+To jedyny plik z `skladniki/`, który bierzesz; gotowej aplikacji (`cwiczenia.html`, `aplikacja/`) nie kopiujesz ani
+nie czytasz, bo rodzic buduje ją z Tobą według przepisu. Gdy `PRZEPIS.md` już jest w pracowni, nie nadpisuj go:
+powiedz, że przepis już jest. Potem usuń folder tymczasowy (`.claude/skills/przywroc-etap/SKILL.md`, krok 6)
+i opowiedz rodzicowi po polsku, co jest w przepisie (dwa etapy budowy, pierwszy zestaw z ostatniej karty ćwiczeń).
+
+- Mac: `[ -e PRZEPIS.md ] && echo "PRZEPIS.md juz jest" || cp "${TMPDIR:-/tmp}/korepetytor-pobrane/domowy-korepetytor-main/skladniki/aplikacja/PRZEPIS.md" PRZEPIS.md; ls -l PRZEPIS.md`
+- Windows: `if (Test-Path -LiteralPath 'PRZEPIS.md') { 'PRZEPIS.md juz jest' } else { Copy-Item -LiteralPath (Join-Path $env:TEMP 'korepetytor-pobrane\domowy-korepetytor-main\skladniki\aplikacja\PRZEPIS.md') -Destination 'PRZEPIS.md' }; Get-Item -LiteralPath 'PRZEPIS.md' | Select-Object Name, Length`
 
 ## Dla Claude'a: nowsze polecenia z zestawu startowego
 
@@ -305,7 +383,8 @@ zostają bez zmian. Na końcu usuń folder tymczasowy.
 
 `skladniki/` (części etapów: sprawdzian, ćwiczenia, aplikacja) i `narzedzia/zloz-etapy.sh` (składa `etapy/`
 ze `start/`, `wiedza/`, `skladniki/` i `dodatki/`) są dla osób, które utrzymują to repozytorium. Kursant ich nie
-używa, a Claude kursanta niczego z nich nie kopiuje do pracowni i niczego z nich nie uruchamia. Po każdej zmianie
+używa, a Claude kursanta niczego z nich nie uruchamia i nie kopiuje do pracowni (jedyny wyjątek: przepis aplikacji
+`skladniki/aplikacja/PRZEPIS.md`, sekcja „Dla Claude'a: przepis aplikacji ćwiczeń”). Po każdej zmianie
 w `start/`, `wiedza/`, `skladniki/` albo `dodatki/` opiekun składa etapy jeszcze raz skryptem
 (`narzedzia/zloz-etapy.sh`; samo sprawdzenie bez zmian: `narzedzia/zloz-etapy.sh --sprawdz`). Pliki teczek wspólne
 dla kilku poleceń mają jedno źródło, a skrypt nadpisuje nim kopie: `jezyk-dla-wieku.md` (źródło: teczka `/wytlumacz`

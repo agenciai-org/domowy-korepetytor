@@ -82,11 +82,11 @@ window.ZESTAW = {
 | `klasa` | klasa dziecka | liczba |
 | `minuty` | po ilu minutach przerwa | jak „ile minut dziennie” z karty dziecka; brak = 10 |
 | `motyw` | zainteresowanie z karty dziecka | „dinozaury” = maskotka-dinozaur; każdy inny = maskotka-gwiazdka |
-| `zadania` | lista zadań | 5–12 zadań, od łatwych do trudniejszych |
+| `zadania` | lista zadań | 5–12 zadań, od łatwych do trudniejszych; mniej niż 5: zestawu nie rób i powiedz dlaczego |
 
 ### Zadania
 
-Każde zadanie ma: `id` (`Z1`, `Z2`… jak na karcie ćwiczeń), `typ`, `wymaganie` (identyfikator z `wiedza/`, np.
+Każde zadanie ma: `id` (`Z1`, `Z2`… jak na karcie ćwiczeń; zadanie z karty rozbite na kilka: `Z2a`, `Z2b`…), `typ`, `wymaganie` (identyfikator z `wiedza/`, np.
 `MAT-4-6.1.19`), `polecenie` i `wyjasnienie`. Do tego pola swojego typu:
 
 **`wybor`** – jedna dobra odpowiedź z kilku; `poprawna` to numer opcji liczony **od 0** (pierwsza opcja = 0).
@@ -147,12 +147,61 @@ W poleceniu powiedz, w jakiej postaci wpisać wynik („wpisz samą liczbę”, 
   sprawdzającego.
 - **W zestawie nie ma danych dziecka:** żadnego imienia, przezwiska, nazwiska, szkoły ani wyników. Zestaw może trafić
   pod publiczny link (`/udostepnij`); imię dziecko wpisuje samo na tablecie i zostaje ono tylko na tym urządzeniu.
+- W treści nie używaj napisów `</script` ani `<!--`: w pliku pod link (`/udostepnij`) zamknęłyby kod strony.
+
+### Zestaw z gotowej karty ćwiczeń
+
+Tak powstaje każdy zestaw: z karty ćwiczeń (`/cwiczenia`, `/powtorka`), także ze starszej karty, którą rodzic chce
+dać na tablet („zrób z tej karty zestaw na tablet”). Karta: `materialy/<sprawa>/karta-cwiczen.html`, dobre
+odpowiedzi: `odpowiedzi.html` w tym samym folderze, zestaw: `zestaw.js` też tam.
+
+| Na karcie | W zestawie |
+|---|---|
+| Wybór (A–D) | `wybor`: `opcje` i `poprawna` = numer dobrej opcji **od 0** |
+| Prawda/fałsz (kilka zdań) | osobne zadanie `prawda_falsz` na każde zdanie: `Z2a`, `Z2b`… |
+| Uzupełnij, oblicz (okienko) | `wpisz`: `rodzaj` `liczba` albo `tekst`; kilka okienek = kilka zadań `Z3a`, `Z3b`… |
+| Dopasuj | `dopasuj`: `pary` w dobrym połączeniu `[lewa, prawa]`, bez pozycji nadmiarowej |
+
+- Pomijasz: zadanie otwarte, zadanie z osią liczbową albo innym rysunkiem, zadanie, którego polecenie bez kartki
+  traci sens.
+- Dobre odpowiedzi bierzesz z `odpowiedzi.html`, nie liczysz ich od nowa. Zadanie, które przy kontroli wypadło albo
+  czeka na decyzję rodzica (`kontrola.md`), do zestawu nie idzie.
+- `polecenie` krótkie, na ekran: „Wybierz…”, „Wpisz…”, „Połącz…” (nie „Otocz kółkiem”, nie „w okienko”); powiedz,
+  w jakiej postaci wpisać wynik. `wyjasnienie` z „Jak pomóc” w odpowiedziach, bez wyniku podanego wprost.
+- Nagłówek: `id` = nazwa folderu sprawy, `tytul` = temat z karty, `klasa` i `minuty` z karty dziecka w `CLAUDE.md`
+  (brak minut: 10), `motyw` = jedno słowo z zainteresowań (brak: „zwierzęta”).
+- `zestaw.js` już jest w folderze karty: nie nadpisuj go; zapytaj, czy zrobić nową wersję (`zestaw-2.js`).
+- Karta bez `kontrola.md` (zrobiona bez sprawdzającego): powiedz rodzicowi, że zestaw nie był niezależnie sprawdzony.
 
 ### Sprawdzenie zestawu
 
-Otwórz `cwiczenia.html` w przeglądarce (nie w podglądzie aplikacji Claude) i przejdź zestaw. Zadanie z błędem
-w pliku (np. brak opcji, `poprawna` poza listą, nieznany typ, powtórzony element w parach) aplikacja pomija;
-w ekranie „Dla rodzica” jest wtedy lista pominiętych zadań z powodem – popraw je w pliku.
+Po zapisaniu sprawdź oba pliki; ma wyjść „OK” przy każdym (blok tylko czyta pliki):
+
+Mac:
+
+```sh
+for F in "materialy/<sprawa>/zestaw.js" materialy/zestawy.js; do
+osascript -l JavaScript -e 'ObjC.import("Foundation"); function run(a) { var t = $.NSString.stringWithContentsOfFileEncodingError(a[0], 4, null).js; var j = JSON.parse(t.replace(/^[\s\S]*?window\.ZESTAWY?\s*=\s*/, "").replace(/;\s*$/, "")); return "OK: " + a[0] + " (" + (j.zadania || j).length + ")"; }' "$F"
+done
+```
+
+Windows (PowerShell):
+
+```powershell
+$ErrorActionPreference = 'Stop'
+foreach ($f in 'materialy\<sprawa>\zestaw.js', 'materialy\zestawy.js') {
+  $t = [IO.File]::ReadAllText((Join-Path (Get-Location).Path $f), [Text.Encoding]::UTF8)
+  $j = $t -replace '^[\s\S]*?window\.ZESTAWY?\s*=\s*', '' -replace ';\s*$', ''
+  if ($j -match ',\s*[\]}]') { "BLAD: $f przecinek przed ] albo }"; continue }
+  try { $null = $j | ConvertFrom-Json -ErrorAction Stop; "OK: $f" } catch { "BLAD: $f $($_.Exception.Message)" }
+}
+```
+
+Błąd: popraw plik i sprawdź jeszcze raz. Potem otwórz `cwiczenia.html` w przeglądarce systemowej (Mac: `open
+cwiczenia.html`, Windows: `Invoke-Item -LiteralPath 'cwiczenia.html'`; nie w podglądzie aplikacji Claude) i poproś
+rodzica, żeby wybrał nowy zestaw i zrobił jedno zadanie. Zadanie z błędem w pliku (np. brak opcji, `poprawna` poza
+listą, nieznany typ, powtórzony element w parach) aplikacja pomija; w ekranie „Dla rodzica” jest wtedy lista
+pominiętych zadań z powodem – popraw je w pliku.
 
 ### Jeden plik do udostępnienia (`/udostepnij`)
 
@@ -161,8 +210,6 @@ Pod link idzie jeden plik HTML: `cwiczenia.html`, w którym
 2. znacznik `<script src="aplikacja/silnik.js"></script>` zamieniamy na dwa: najpierw `<script>` z treścią
    `zestaw.js` tej sprawy, potem `<script>` z treścią `aplikacja/silnik.js`.
 
-W treści wstawianej do `<script>` zapisujemy `</script` jako `<\/script` i `<!--` jako `<\!--`, żeby napis
-z zadania nie zamknął znacznika.
 Gdy zestaw jest w pliku, aplikacja nie szuka `materialy/zestawy.js` i chowa „Inne ćwiczenia”. Pod linkiem pamięć
 przeglądarki zwykle nie działa: aplikacja pyta o imię przy każdym otwarciu, a „Kopiuj wyniki” pokazuje zaznaczony tekst
 do skopiowania (zapas: zrzut ekranu tabeli).

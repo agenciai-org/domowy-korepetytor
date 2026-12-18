@@ -32,7 +32,13 @@ zostają na komputerze. Imię dziecko wpisuje samo na tablecie; zostaje tylko w 
 - Aplikacja to `cwiczenia.html` w głównym folderze pracowni. Jeśli jej nie ma, powiedz, że najpierw trzeba ją
   zbudować (moduł 5, `PRZEPIS.md`) albo wstawić (`/przywroc-etap gotowe`), i zakończ.
 - Zestawy: lista w `materialy/zestawy.js`. Wybierz ten z prośby; gdy nie wiadomo, zapytaj (najnowsze trzy zestawy
-  jako odpowiedzi). Gdy zestawów nie ma, powiedz, że zestaw robi `/cwiczenia` albo `/powtorka`, i zakończ.
+  jako odpowiedzi).
+- Zestawu z prośby nie ma (albo nie ma żadnego), ale w `materialy/` jest karta ćwiczeń (`karta-cwiczen.html`
+  z `odpowiedzi.html`): zaproponuj „Zrobię z karty ćwiczeń <folder> zestaw na tablet (zadania już sprawdzone)” –
+  tak · nie. Przy „tak”: gdy `.claude/skills/cwiczenia/zestaw-na-tablet.md` jest, idź według `/cwiczenia`, część
+  „Zestaw z karty, która już jest”; gdy go nie ma, zrób zestaw sam według `materialy/README.md`, „Zestaw z gotowej
+  karty ćwiczeń” i „Sprawdzenie zestawu”. Potem wróć do tego kroku. Nie ma ani zestawu, ani karty: powiedz, że
+  zestaw robi `/cwiczenia` (karta ćwiczeń z zestawem) albo `/powtorka`, i zakończ.
 - Gdy kart dziecka jest kilka, zapytaj, dla którego dziecka są ćwiczenia (potrzebne do kontroli w kroku 3).
 - Plik pod link: `materialy/udostepnione/cwiczenia.html`, tytuł strony: „Ćwiczenia – <tytuł zestawu>”. Jeden stały
   link: na tablecie wystarczy jedna zakładka, a nowy zestaw podmienia stary. Osobny link (plik

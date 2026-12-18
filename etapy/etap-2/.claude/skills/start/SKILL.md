@@ -1,6 +1,6 @@
 ---
 name: start
-description: Wypełnia albo zmienia kartę dziecka (przezwisko, klasa, przedmioty, co idzie, z czym kłopot, co lubi, ile minut dziennie) – krótkie pytania po kolei. Drugie dziecko dostaje osobną kartę. Działa też, gdy napiszesz „wypełnij kartę dziecka”, „zmień kartę”, „córka poszła do piątej klasy”, „syn ma teraz kłopot z dzieleniem”, „dodaj drugie dziecko”, „mam jeszcze syna w pierwszej klasie”, „zmieniły się zainteresowania”.
+description: Wypełnia albo zmienia kartę dziecka (przezwisko, klasa, przedmioty, co idzie, z czym kłopot, co lubi, ile minut dziennie) – krótkie pytania po kolei. Drugie dziecko dostaje osobną kartę. Działa też, gdy napiszesz „wypełnij kartę dziecka”, „zmień kartę”, „córka poszła do piątej klasy”, „zapisz w karcie, że syn ma kłopot z dzieleniem”, „dodaj drugie dziecko”, „mam jeszcze syna w pierwszej klasie”, „zmieniły się zainteresowania”.
 ---
 
 # /start – karta dziecka
@@ -24,7 +24,7 @@ przy każdym wydruku: klasa wyznacza zakres i język, zainteresowania dają moty
 
 Przeczytaj w `CLAUDE.md` sekcje zaczynające się od `## Karta dziecka`.
 
-- Jedna sekcja „Jeszcze pusta…” albo żadnej: powiedz „Zapiszę kartę dziecka – 8 krótkich pytań.” i przejdź do kroku 2.
+- Jedna sekcja „Jeszcze pusta…” albo żadnej: powiedz „Zapiszę kartę dziecka – 9 krótkich pytań.” i przejdź do kroku 2.
 - Wypełniona karta (jedna albo więcej): pokaż przezwiska i zapytaj: „Co robimy?” – zmienić kartę <przezwisko> (jedna
   odpowiedź na każde dziecko, najwyżej trzy) · dodać kartę kolejnego dziecka. Przy zmianie zapytaj: „Wszystkie pytania
   od nowa czy jedna rzecz?” – od nowa · jedna rzecz. Przy jednej rzeczy zapytaj, którą (ponumerowana lista rzeczy
@@ -38,16 +38,21 @@ w karcie i zapytaj, czy zapisać (tak · nie).
 1. „Jak mam nazywać dziecko? Wystarczy przezwisko albo zdrobnienie, bez nazwiska.” (pytanie otwarte)
 2. „Do której klasy chodzi <przezwisko>?” – ponumerowana lista: klasa 1 … klasa 8. Rok szkolny wylicz z dzisiejszej
    daty (od 1 września nowy rok szkolny) i powiedz go w podsumowaniu; nie pytaj o niego.
-3. „Z jakich przedmiotów chcesz pomagać?” – pytanie wielokrotnego wyboru: matematyka · język polski · przyroda (klasy
-   4–6; w klasach 1–3: edukacja wczesnoszkolna) · język angielski. Inne rodzic wpisze w „Other”.
+3. „Z jakich przedmiotów chcesz pomagać?” – pytanie wielokrotnego wyboru: matematyka · język polski · przyroda
+   (klasa 4; w klasach 5–6 zależy od roku szkolnego – sprawdzę) · język angielski. W klasach 1–3 zamiast
+   przedmiotów jest edukacja wczesnoszkolna: powiedz to i zapytaj o jej części (np. matematyczna, polonistyczna).
+   Inne rodzic wpisze w „Other”.
 4. „Co idzie dobrze?” (pytanie otwarte; np. „tabliczka mnożenia, czytanie na głos”)
-5. „Z czym jest kłopot?” (pytanie otwarte; np. „ułamki, długie polecenia”). Potem jedno pytanie: „Czy wydruki mają
-   mieć coś inaczej? Np. większe litery, mniej zadań na stronie, krótsze polecenia.” – nie trzeba · napiszę, co.
-6. „Co <przezwisko> lubi? Z tego zrobię motyw zadań.” (pytanie otwarte; np. „dinozaury, piłka nożna, konie”)
-7. „Ile minut dziennie przeznaczacie na naukę z wydrukami albo ćwiczeniami?” – 10 minut · 20 minut · 30 minut ·
+5. „Z czym jest kłopot?” (pytanie otwarte; np. „ułamki, długie polecenia”)
+6. „Czy wydruki mają mieć coś inaczej? Np. większe litery, mniej zadań na stronie, krótsze polecenia.” – nie
+   trzeba · napiszę, co
+7. „Co <przezwisko> lubi? Z tego zrobię motyw zadań.” (pytanie otwarte; np. „dinozaury, piłka nożna, konie”)
+8. „Ile minut dziennie przeznaczacie na naukę z wydrukami albo ćwiczeniami?” – 10 minut · 20 minut · 30 minut ·
    45 minut
-8. „Czy drukujesz w domu?” – tak, mam drukarkę · nie, zapisuję PDF i drukuję gdzie indziej · nie drukuję, wolę
+9. „Czy drukujesz w domu?” – tak, mam drukarkę · nie, zapisuję PDF i drukuję gdzie indziej · nie drukuję, wolę
    tablet
+
+Przy każdym pytaniu podaj jego numer („Pytanie 3 z 9”), żeby rodzic wiedział, ile zostało.
 
 ## Krok 3. Zapis
 

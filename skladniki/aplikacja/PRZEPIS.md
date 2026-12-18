@@ -24,7 +24,8 @@ rozmawia z AI i nie łączy się z internetem: z AI rozmawia tylko rodzic.
   narysowana w pliku (SVG), bez cudzych postaci;
 - duże przyciski do palca (co najmniej ok. 1,5 cm), duże litery, działa myszą, palcem i klawiaturą (Tab, Enter);
 - prosty kod z krótkimi komentarzami po polsku;
-- budowa zmienia tylko `cwiczenia.html` i `aplikacja/`; zestawów w `materialy/` nie rusza;
+- budowa zmienia tylko `cwiczenia.html` i `aplikacja/`, a w `materialy/` dokłada tylko pierwszy zestaw z etapu 1
+  („Dane”); istniejących zestawów i wydruków nie zmienia;
 - treść zestawu wstawiamy na stronę jako tekst, nigdy jako kod strony;
 - aplikacja działa też jako jeden plik (polecenie `/udostepnij` wkłada do środka wygląd, zestaw i silnik): gdy zestaw
   jest już w pliku (`window.ZESTAW`), strona nie szuka listy zestawów i chowa przycisk „Inne ćwiczenia”.
@@ -56,20 +57,33 @@ czy dobrze.
   listy albo pliku zestawu, pokazuje dziecku prosty komunikat, a rodzicowi podpowiedź, co napisać Claude'owi;
 - na końcu zestawu ekran „Brawo!” z przyciskami „Jeszcze raz” i „Inne ćwiczenia”.
 
-**Dane:** przykładowy zestaw „Przykład: ułamki — rozgrzewka” w `materialy/przyklad-ulamki-rozgrzewka/zestaw.js` (10 zadań
-wszystkich typów) i lista w `materialy/zestawy.js`. Zestaw ustawia `window.ZESTAW` z polami `id`, `tytul`, `klasa`,
-`minuty`, `motyw` i `zadania`; każde zadanie ma `id` (Z1, Z2…), `typ`, `wymaganie` (identyfikator z `wiedza/`),
-`polecenie` i `wyjasnienie`, a do tego pola swojego typu: `opcje` i `poprawna` (numer od 0), `rodzaj` i `odpowiedzi`,
-`pary`, `zdanie` i `poprawna` (true albo false). Dokładny opis z przykładami: `materialy/README.md`.
+**Dane:** zanim zbudujesz stronę, zrób pierwszy zestaw, żeby było na czym sprawdzić aplikację:
+- z **ostatniej karty ćwiczeń** w `materialy/` (najnowszy folder z `karta-cwiczen.html` i `odpowiedzi.html`)
+  według `materialy/README.md`, „Zestaw z gotowej karty ćwiczeń”: zadania i dobre odpowiedzi z karty, plik
+  `zestaw.js` w folderze karty, wpis w `materialy/zestawy.js`;
+- gdy karty ćwiczeń nie ma: krótki zestaw (6–8 zadań) z tematu, z którym dziecko ma kłopot (karta dziecka
+  w `CLAUDE.md`), tylko z wymagań w `wiedza/`, w nowym folderze `materialy/RRRR-MM-DD-<temat>-tablet/`; powiedz
+  rodzicowi, że ten zestaw nie był niezależnie sprawdzony;
+- zestaw ma mieć wszystkie cztery typy zadań; gdy karta któregoś nie daje, dopisz je z tej samej karty i jej
+  odpowiedzi (np. dwa okienka jako pary do połączenia, wynik z odpowiedzi jako zdanie „prawda czy fałsz”).
+
+Zestaw ustawia `window.ZESTAW` z polami `id`, `tytul`, `klasa`, `minuty`, `motyw` i `zadania`; każde zadanie ma `id`
+(Z1, Z2…), `typ`, `wymaganie` (identyfikator z `wiedza/`), `polecenie` i `wyjasnienie`, a do tego pola swojego
+typu: `opcje` i `poprawna` (numer od 0), `rodzaj` i `odpowiedzi`, `pary`, `zdanie` i `poprawna` (true albo false).
+Dokładny opis z przykładami: `materialy/README.md`. Przykładowy zestaw z repozytorium kursu („Przykład: ułamki —
+rozgrzewka”) dostaje tylko ten, kto wstawi gotową aplikację poleceniem `/przywroc-etap gotowe`.
 
 **Jak sprawdzić:**
+Dobre odpowiedzi do sprawdzania są w `odpowiedzi.html` karty, z której powstał zestaw (albo poproś Claude'a, żeby je
+wypisał).
 1. Piszę Claude'owi „Otwórz cwiczenia.html w mojej przeglądarce” (w podglądzie aplikacji Claude strona jest pusta)
-   i widzę kafelek „Ułamki — rozgrzewka” z datą 18.12.2026; po dotknięciu – „10 zadań · około 10 minut”.
-2. W zadaniu 1 wybieram „3/5”: przycisk robi się pomarańczowy, a pod spodem pojawia się wyjaśnienie i „Spróbuj
-   jeszcze raz”; wybieram „3/8” i widzę pochwałę i „Dalej”.
-3. W zadaniu 3 wpisuję „3 / 4” ze spacjami i aplikacja uznaje to za dobrą odpowiedź; w zadaniu 5 dwa razy wpisuję
-   źle i widzę „Dobra odpowiedź: 5/7”.
-4. W zadaniu 4 łączę pary dotykiem: każda para ma swój kolor i numer; po „Sprawdź” złe pary się rozłączają,
+   i widzę kafelek z tytułem pierwszego zestawu i dzisiejszą datą; po dotknięciu – liczba zadań i przybliżony czas
+   („… zadań · około … minut”).
+2. W zadaniu z wyborem (trzy albo cztery odpowiedzi) wybieram złą: przycisk robi się pomarańczowy, a pod spodem
+   pojawia się wyjaśnienie i „Spróbuj jeszcze raz”; wybieram dobrą i widzę pochwałę i „Dalej”.
+3. W zadaniu do wpisania wpisuję dobrą odpowiedź z dodatkowymi spacjami i kropką na końcu (np. „3 / 4.”) i aplikacja
+   uznaje ją za dobrą; w innym zadaniu do wpisania dwa razy wpisuję źle i widzę „Dobra odpowiedź: …”.
+4. W dopasowaniu łączę pary dotykiem: każda para ma swój kolor i numer; po „Sprawdź” złe pary się rozłączają,
    dobre zostają zielone.
 5. Przechodzę całość samą klawiaturą (Tab, Enter) i na telefonie (wąskie okno): nic nie nachodzi na siebie.
 
@@ -95,7 +109,7 @@ wszystkich typów) i lista w `materialy/zestawy.js`. Zestaw ustawia `window.ZEST
 - mały przycisk „Dla rodzica” na dole każdego ekranu: tabela wyników (zadanie, wymaganie, wynik: dobrze za 1. razem,
   dobrze za 2. razem, błąd, nie zrobione; odpowiedzi dziecka i dobra odpowiedź przy błędzie), podsumowanie, data,
   czas, zadania pominięte przez błąd w pliku; „Wróć do ćwiczeń” (albo Esc) wraca tam, gdzie dziecko skończyło;
-- przycisk „Kopiuj wyniki”: tekst do wklejenia Claude'owi; gdy schowek nie działa, aplikacja pokazuje zaznaczony
+- przycisk „Kopiuj wyniki”: tekst do wklejenia Claude'owi (bez imienia dziecka: imię zostaje na tablecie); gdy schowek nie działa, aplikacja pokazuje zaznaczony
   tekst do skopiowania, a zapasem jest zrzut ekranu tabeli;
 - ostatnie wyniki zostają w pamięci przeglądarki, więc „Dla rodzica” pokazuje je także po zamknięciu strony.
 
@@ -109,8 +123,8 @@ maskotki i ostatnie wyniki.
    zamyśloną minę.
 3. Proszę Claude'a o kopię zestawu z `"minuty": 1`, rozwiązuję zadania przez ponad minutę i po skończonym zadaniu widzę
    „Czas na przerwę” ze śpiącym dinozaurem.
-4. Na końcu klikam „Dla rodzica”: widzę Z1…Z10 z wymaganiami (np. MAT-4-6.1.17) i wynikami; „Kopiuj wyniki” i wklejenie
-   do rozmowy z Claude'em daje ten sam tekst.
+4. Na końcu klikam „Dla rodzica”: widzę wszystkie zadania zestawu (Z1, Z2…) z wymaganiami (np. MAT-4-6.1.17)
+   i wynikami; „Kopiuj wyniki” i wklejenie do rozmowy z Claude'em daje ten sam tekst, bez imienia dziecka.
 5. Zestaw z innym motywem (np. `"motyw": "kosmos"`) pokazuje gwiazdkę zamiast dinozaura.
 
 **Stan gotowy:** `etapy/gotowe/` w repozytorium agenciai-org/domowy-korepetytor (polecenie `/przywroc-etap gotowe`).

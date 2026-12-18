@@ -22,7 +22,8 @@ Zasady:
   `Kopie-korepetytora/<pracownia>-przed-etapem-RRRR-MM-DD-GGMM/` obok pracowni (`<pracownia>` to nazwa folderu
   pracowni, tak jak w nazwie kopii z `/kopia`).
 - Nie ruszasz: `CLAUDE.md` (zasady i karta dziecka), `materialy/` (wydruki), `zrodla/` (zdjęcia), `historia/`
-  (postępy) ani plików, które już są w `wiedza/`. Do `wiedza/` tylko dokładasz brakujące pliki.
+  (postępy) ani plików, które już są w `wiedza/`. Do `wiedza/` tylko dokładasz brakujące pliki; gotowy plik o tej
+  samej nazwie co plik rodzica ląduje w `wzorcowe-do-porownania/wiedza/` (podmiana tylko za zgodą, krok 7).
 - Poleceń i podagentów rodzica (np. własnego sprawdzającego) nie ruszasz. Wzorcowe wstawiasz tylko wtedy, gdy rodzic nie ma swojego o tej
   nazwie. Gdy ma, jego zostaje, a wzorcowe odkładasz do porównania w `wzorcowe-do-porownania` tego samego folderu
   w `Kopie-korepetytora`. Wyjątek: polecenie, które jest dokładnie wzorcowym z zestawu albo z wcześniejszego etapu
@@ -59,7 +60,8 @@ Powiedz krótko:
 - **Nic nie przepadnie:** najpierw zapiszę całą pracownię w pliku ZIP, a to, co podmieniam, przeniosę do folderu
   `Kopie-korepetytora` obok pracowni.
 - **Nie ruszę:** karty dziecka i zasad (`CLAUDE.md`), wydruków (`materialy/`), zdjęć (`zrodla/`), historii postępów
-  (`historia/`) ani plików, które już masz w `wiedza/`.
+  (`historia/`) ani plików, które już masz w `wiedza/`. Gdy Twój plik wymagań ma tę samą nazwę co gotowy, gotowy
+  odłożę obok do porównania i zapytam, czy go podmienić.
 
 Zapytaj: „Wstawić etap N?” – tak · nie. Bez wyraźnego „tak” zakończ i niczego nie zmieniaj.
 
@@ -100,6 +102,10 @@ Usuń folder tymczasowy (tylko ten, który utworzyłeś):
   wymagań); które Twoje polecenia zostały bez zmian i gdzie leżą wzorcowe do porównania (porównać je możesz prośbą
   „porównaj moje polecenie sprawdzian ze wzorcowym”); nazwa pliku kopii i folder z poprzednią wersją (oba
   w `Kopie-korepetytora`); co zostało nietknięte (karta dziecka, wydruki, zdjęcia, historia, Twoje pliki wymagań).
+- Wypis ma „Twoj plik zostaje: wiedza/…”: powiedz, że Twój plik wymagań został, a gotowy leży obok do porównania
+  (ścieżka z wypisu). Zapytaj: „Podmienić Twój plik na gotowy?” – tak · nie. Przy „tak” przenieś Twój plik do
+  folderu „Poprzednia wersja” z wypisu (do podfolderu `wiedza/`), a gotowy skopiuj na jego miejsce; potem sprawdź, że
+  w `wiedza/` jest gotowy (porównanie z plikiem w `wzorcowe-do-porownania`). Przy „nie” nic nie zmieniaj.
 - Gdy wstawiony etap ma sprawdzającego, a Twoje polecenia go nie używają, powiedz o tym jednym zdaniem.
 - Co dalej: „Zacznij nową rozmowę przyciskiem „New” na górze paska bocznego: dopiero wtedy wczytają się nowe
   polecenia i sprawdzający.”
