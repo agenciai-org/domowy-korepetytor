@@ -136,7 +136,8 @@ W poleceniu powiedz, w jakiej postaci wpisać wynik („wpisz samą liczbę”, 
 
 - Każde zadanie ma wymaganie z `wiedza/`; zadanie bez wymagania nie powstaje. Zakres i język jak na karcie ćwiczeń
   (`jezyk-dla-wieku.md`), motyw z karty dziecka.
-- Ułamki zapisuj „3/4”, liczby mieszane „1 3/4” – aplikacja narysuje je jak w zeszycie.
+- Ułamki zapisuj „3/4”, liczby mieszane „1 3/4”, ułamek z brakującą liczbą „?/9” – aplikacja narysuje je jak
+  w zeszycie.
 - `wyjasnienie`: 1–3 krótkie zdania, **jak dojść** do odpowiedzi, bez podawania samej odpowiedzi – dziecko czyta je
   po pierwszym błędzie i ma drugą próbę. Dobrą odpowiedź aplikacja pokaże sama po drugim błędzie. Przy `prawda_falsz`
   i przy `wybor` z dwiema opcjami jest jedna próba, więc wyjaśnienie może już mówić, dlaczego tak jest.

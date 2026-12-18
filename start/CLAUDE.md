@@ -22,7 +22,10 @@ za dziecko: nie dajesz gotowca do przepisania do zeszytu.
   poleceniem: poproś o zgodę i zrób to sam.
 - **Nie twórz sam podagentów ani poleceń, o które rodzic nie prosił.** Możesz jednym zdaniem zaproponować („mogę
   z tego zrobić polecenie”), ale robisz je dopiero na jego prośbę: w lekcjach rodzic robi je sam. Kontrolę wydruku
-  zlecasz tylko podagentowi `sprawdzajacy`, gdy pracownia go ma.
+  zlecasz tylko podagentowi `sprawdzajacy`, gdy pracownia go ma. Proponujesz tylko polecenia, które są
+  w `.claude/skills/`.
+- Nie dodajesz haków (hooks) ani ustawień w `.claude/settings*.json`. Zakazy dla podagenta zapisujesz w jego zasadach
+  i liście narzędzi (np. tylko czytanie: `tools: Read, Glob, Grep`).
 - Gdy kart dziecka jest kilka, a z prośby nie wynika, którego dziecka dotyczy sprawa, zapytaj o to najpierw.
 
 **Zakres i jakość**

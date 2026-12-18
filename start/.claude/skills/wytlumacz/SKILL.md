@@ -75,7 +75,7 @@ Skopiuj `wzor-karty.html` jako `odpowiedzi.html` i zbuduj ją według wzoru z ko
 
 Sprawdź, czy jest `.claude/agents/sprawdzajacy.md`.
 
-- **Jest:** uruchom podagenta `sprawdzajacy` (narzędzie Agent). Nie widzi tej rozmowy, więc podaj mu wszystko wprost,
+- **Jest:** uruchom podagenta `sprawdzajacy` (narzędzie Agent, nie w tle: zaczekaj na wynik). Nie widzi tej rozmowy, więc podaj mu wszystko wprost,
   bez żadnej odpowiedzi: „Praca 1: rozwiąż wydruk. Wydruk: `materialy/<sprawa>/karta-wyjasnienia.html` (rozwiąż
   trzy zadania „Sprawdź się” i przeczytaj kartę). Plik wymagań: `wiedza/<plik>.md`. Klasa: <n>. Nie otwieraj
   `odpowiedzi.html` ani `kontrola.md`. Zwróć wynik w swoim stałym układzie.” Porównaj jego odpowiedzi z

@@ -20,8 +20,8 @@ Sprawdź, czy jest plik `.claude/agents/sprawdzajacy.md` w pracowni.
 
 ## Runda 1
 
-Uruchom podagenta `sprawdzajacy` (narzędzie Agent). On nie widzi tej rozmowy, więc podaj mu wszystko wprost,
-**bez żadnej odpowiedzi ani wskazówki**:
+Uruchom podagenta `sprawdzajacy` (narzędzie Agent, nie w tle: zaczekaj na jego wynik w tej samej odpowiedzi). On
+nie widzi tej rozmowy, więc podaj mu wszystko wprost, **bez żadnej odpowiedzi ani wskazówki**:
 
 > Praca 1: rozwiąż wydruk. Wydruk: `materialy/<sprawa>/sprawdzian.html`. Plik wymagań: `wiedza/<plik>.md`.
 > Klasa: 4. Nie otwieraj `klucz.html`, `odpowiedzi.html`, `kontrola.md` ani `zestaw.js`. Zwróć wynik w swoim

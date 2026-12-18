@@ -81,14 +81,17 @@
     return m ? m[3] + "." + m[2] + "." + m[1] : tekst(rrrrmmdd);
   }
 
-  // Wstawia tekst do elementu; ułamki „3/4” rysuje jak w zeszycie (licznik nad kreską, mianownik pod nią).
-  // Czytnik ekranu dostaje zwykły zapis „3/4”. Tylko textContent — treść z pliku nie staje się kodem strony.
+  // Wstawia tekst do elementu; ułamki „3/4” (także z pytajnikiem w miejscu liczby: „?/9”) rysuje jak w zeszycie
+  // (licznik nad kreską, mianownik pod nią). Czytnik ekranu dostaje zwykły zapis „3/4”. Tylko textContent — treść
+  // z pliku nie staje się kodem strony.
   function wstawTekst(element, napis) {
     element.textContent = "";
     const t = tekst(napis);
-    const wzor = /(\d+)\s*\/\s*(\d+)/g;
+    const wzor = /(\d+|\?)\s*\/\s*(\d+|\?)/g;
     let ostatni = 0, m;
     while ((m = wzor.exec(t)) !== null) {
+      if (m[1] === "?" && m[2] === "?") continue;   // „?/?” to nie ułamek
+      if (m[1] === "?" && m.index > 0 && /[^\s(=+\-·:×]/.test(t.charAt(m.index - 1))) continue;   // „prawda?/…” to tekst
       if (m.index > ostatni) element.appendChild(document.createTextNode(t.slice(ostatni, m.index)));
       const u = document.createElement("span");
       u.className = "ulamek";
