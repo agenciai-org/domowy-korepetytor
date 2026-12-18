@@ -1,0 +1,144 @@
+## Zestawy ćwiczeń na tablet (`zestaw.js`)
+
+Zestaw to te same zadania co na karcie ćwiczeń, zapisane tak, żeby dziecko mogło je rozwiązać w aplikacji
+`cwiczenia.html` (główny folder pracowni). Zestaw zapisują polecenia `/cwiczenia` (od etapu gotowe) i `/powtorka`;
+aplikacja tylko go czyta. Przykład: `materialy/2026-12-18-ulamki-rozgrzewka/zestaw.js`.
+
+### Gdzie leży
+
+- `materialy/<sprawa>/zestaw.js` – w tym samym folderze co `karta-cwiczen.html` tej sprawy, np.
+  `materialy/2026-12-18-ulamki-rozgrzewka/zestaw.js`; nazwa folderu bez polskich liter i spacji;
+- `materialy/zestawy.js` – lista zestawów, z której dziecko wybiera (najnowszy na górze).
+
+Po zapisaniu nowego zestawu dopisz go do listy (nie usuwaj starych pozycji):
+
+```js
+window.ZESTAWY = [
+  { "plik": "materialy/2026-12-18-ulamki-rozgrzewka/zestaw.js", "tytul": "Ułamki — rozgrzewka", "data": "2026-12-18" }
+];
+```
+
+`plik` to ścieżka od głównego folderu pracowni, zawsze `materialy/…/zestaw.js` (aplikacja nie otworzy pliku spoza
+`materialy/`). Jeden zestaw można też otworzyć wprost: `cwiczenia.html#zestaw=materialy/<sprawa>/zestaw.js`.
+
+### Układ pliku
+
+Plik zaczyna się od `window.ZESTAW = `, potem jest poprawny JSON (podwójne cudzysłowy, bez przecinka po ostatniej
+pozycji, `true`/`false` i liczby bez cudzysłowów), a na końcu średnik. Na górze może być komentarz `//`.
+
+```js
+window.ZESTAW = {
+  "id": "2026-12-18-ulamki-rozgrzewka",
+  "tytul": "Ułamki — rozgrzewka",
+  "klasa": 4,
+  "minuty": 10,
+  "motyw": "dinozaury",
+  "zadania": [ … ]
+};
+```
+
+| Pole | Co to | Uwagi |
+|---|---|---|
+| `id` | nazwa zestawu | taka jak folder sprawy; trafia do wyników dla rodzica |
+| `tytul` | tytuł na kafelku i na starcie | krótki, dla dziecka |
+| `klasa` | klasa dziecka | liczba |
+| `minuty` | po ilu minutach przerwa | jak „ile minut dziennie” z karty dziecka; brak = 10 |
+| `motyw` | zainteresowanie z karty dziecka | „dinozaury” = maskotka-dinozaur; każdy inny = maskotka-gwiazdka |
+| `zadania` | lista zadań | 5–12 zadań, od łatwych do trudniejszych |
+
+### Zadania
+
+Każde zadanie ma: `id` (`Z1`, `Z2`… jak na karcie ćwiczeń), `typ`, `wymaganie` (identyfikator z `wiedza/`, np.
+`MAT-4-6.1.19`), `polecenie` i `wyjasnienie`. Do tego pola swojego typu:
+
+**`wybor`** – jedna dobra odpowiedź z kilku; `poprawna` to numer opcji liczony **od 0** (pierwsza opcja = 0).
+
+```js
+{ "id": "Z1", "typ": "wybor", "wymaganie": "MAT-4-6.1.17",
+  "polecenie": "Ciasto pokrojono na 8 równych kawałków. Dinozaur zjadł 3. Jaką część ciasta zjadł?",
+  "opcje": ["3/5", "3/8", "5/8"], "poprawna": 1,
+  "wyjasnienie": "Pod kreską piszemy, na ile kawałków pokrojono ciasto, a nad kreską, ile zjadł." }
+```
+
+**`wpisz`** – dziecko wpisuje liczbę albo krótki tekst; `rodzaj`: `"liczba"` albo `"tekst"`; `odpowiedzi` to lista
+wszystkich dopuszczalnych zapisów.
+
+```js
+{ "id": "Z3", "typ": "wpisz", "wymaganie": "MAT-4-6.1.19",
+  "polecenie": "Skróć ułamek 6/8 tak bardzo, jak się da. Wpisz wynik jako ułamek, np. 1/2.",
+  "rodzaj": "liczba", "odpowiedzi": ["3/4"],
+  "wyjasnienie": "Znajdź liczbę, przez którą dzielą się i 6, i 8. Podziel przez nią obie liczby." }
+```
+
+Aplikacja nie zwraca uwagi na odstępy, wielkie litery, kropkę na końcu, przecinek albo kropkę w liczbie
+(„0,5” = „0.5”, „4,0” = „4”), odstępy w ułamku („3 / 4” = „3/4”) ani na znak „½”. **Nie liczy** za dziecko:
+„6/8” nie jest dobrą odpowiedzią na „3/4”, dopóki nie ma go w `odpowiedzi`. Polskie litery mają znaczenie
+(„lodz” to nie „łódź”). Gdy odpowiedź może mieć kilka form (np. „0,5” i „1/2”, „pół”), wpisz wszystkie dobre.
+W poleceniu powiedz, w jakiej postaci wpisać wynik („wpisz samą liczbę”, „wpisz ułamek”).
+
+**`dopasuj`** – pary do połączenia; aplikacja miesza prawą kolumnę. Elementy w kolumnie nie mogą się powtarzać;
+2–6 par, krótkie napisy.
+
+```js
+{ "id": "Z4", "typ": "dopasuj", "wymaganie": "MAT-4-6.1.17",
+  "polecenie": "Połącz w pary słowo i ułamek.",
+  "pary": [["połowa", "1/2"], ["ćwierć", "1/4"], ["trzy czwarte", "3/4"]],
+  "wyjasnienie": "Liczba pod kreską mówi, na ile równych części dzielimy całość." }
+```
+
+**`prawda_falsz`** – zdanie do oceny; `poprawna`: `true` (prawda) albo `false` (fałsz), bez cudzysłowów.
+
+```js
+{ "id": "Z7", "typ": "prawda_falsz", "wymaganie": "MAT-4-6.1.26",
+  "polecenie": "Czy to prawda?", "zdanie": "2/9 to więcej niż 5/9.", "poprawna": false,
+  "wyjasnienie": "Gdy liczby pod kreską są takie same, większy jest ułamek z większą liczbą nad kreską." }
+```
+
+### Jak pisać treść
+
+- Każde zadanie ma wymaganie z `wiedza/`; zadanie bez wymagania nie powstaje. Zakres i język jak na karcie ćwiczeń
+  (`jezyk-dla-wieku.md`), motyw z karty dziecka.
+- Ułamki zapisuj „3/4”, liczby mieszane „1 3/4” – aplikacja narysuje je jak w zeszycie.
+- `wyjasnienie`: 1–3 krótkie zdania, **jak dojść** do odpowiedzi, bez podawania samej odpowiedzi – dziecko czyta je
+  po pierwszym błędzie i ma drugą próbę. Dobrą odpowiedź aplikacja pokaże sama po drugim błędzie. Przy `prawda_falsz`
+  i przy `wybor` z dwiema opcjami jest jedna próba, więc wyjaśnienie może już mówić, dlaczego tak jest.
+- `wybor`: 3–4 opcje, błędne opcje z typowych błędów (z `wiedza/`), kolejność opcji różna w kolejnych zadaniach.
+- Zadania, których nie da się zrobić na tablecie (rysunek, zapis działania, dłuższa odpowiedź), zostają tylko na
+  karcie ćwiczeń.
+- Klucz z karty ćwiczeń i zestaw muszą się zgadzać: te same identyfikatory, te same dobre odpowiedzi, sprawdzone przez
+  sprawdzającego.
+- **W zestawie nie ma danych dziecka:** żadnego imienia, przezwiska, nazwiska, szkoły ani wyników. Zestaw może trafić
+  pod publiczny link (`/udostepnij`); imię dziecko wpisuje samo na tablecie i zostaje ono tylko na tym urządzeniu.
+
+### Sprawdzenie zestawu
+
+Otwórz `cwiczenia.html` w przeglądarce (nie w podglądzie aplikacji Claude) i przejdź zestaw. Zadanie z błędem
+w pliku (np. brak opcji, `poprawna` poza listą, nieznany typ, powtórzony element w parach) aplikacja pomija;
+w ekranie „Dla rodzica” jest wtedy lista pominiętych zadań z powodem – popraw je w pliku.
+
+### Jeden plik do udostępnienia (`/udostepnij`)
+
+Pod link idzie jeden plik HTML: `cwiczenia.html`, w którym
+1. znacznik `<link rel="stylesheet" href="aplikacja/wyglad.css">` zamieniamy na `<style>` z treścią `aplikacja/wyglad.css`;
+2. znacznik `<script src="aplikacja/silnik.js"></script>` zamieniamy na dwa: najpierw `<script>` z treścią
+   `zestaw.js` tej sprawy, potem `<script>` z treścią `aplikacja/silnik.js`.
+
+W treści wstawianej do `<script>` zapisujemy `</script` jako `<\/script` i `<!--` jako `<\!--`, żeby napis
+z zadania nie zamknął znacznika.
+Gdy zestaw jest w pliku, aplikacja nie szuka `materialy/zestawy.js` i chowa „Inne ćwiczenia”. Pod linkiem pamięć
+przeglądarki zwykle nie działa: aplikacja pyta o imię przy każdym otwarciu, a „Kopiuj wyniki” pokazuje zaznaczony tekst
+do skopiowania (zapas: zrzut ekranu tabeli).
+
+### Wyniki z tabletu
+
+„Dla rodzica” → „Kopiuj wyniki” daje tekst w stałym układzie, jedna linia na zadanie:
+
+```
+Z3 | MAT-4-6.1.19 | dobrze za 2. razem | odpowiedzi dziecka: 1) 4/6; 2) 3/4
+Z5 | MAT-4-6.1.27 | błąd | odpowiedzi dziecka: 1) 5/14; 2) 6/7 | dobra odpowiedź: 5/7
+```
+
+Wynik: `dobrze za 1. razem`, `dobrze za 2. razem` (po wyjaśnieniu), `błąd` (dwie złe próby albo zła przy jednej
+próbie) albo `nie zrobione` (np. po przerwie). Rodzic wkleja ten tekst Claude'owi w pracowni z prośbą o zapis
+w historii; wpis w `historia/` idzie tak samo jak wynik pracy z kartki (`historia/README.md`), a „dobrze za 2. razem”
+trafia do uwag jako „z podpowiedzią”.
