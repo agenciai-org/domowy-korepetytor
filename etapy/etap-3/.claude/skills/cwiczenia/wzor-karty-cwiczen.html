@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  WZÓR KARTY ĆWICZEŃ (dla dziecka). Polecenie /cwiczenia kopiuje ten plik do materialy/<sprawa>/karta-cwiczen.html.
+  - Styl zostaje bez zmian. Klasy 1–3: <body class="kl1-3">, klasy 4–8: <body class="kl4-8">.
+  - Podmień «…». Imienia dziecka NIE wpisuj. Na karcie nie ma punktów ani czasu.
+  - „Przypomnij sobie”: 2–3 zdania z regułą albo wzorem, które przydadzą się w zadaniach. Bez gotowych
+    odpowiedzi do zadań z karty.
+  - Trzy poziomy: „Rozgrzewka” (pewniaki), „Jak na sprawdzianie”, „Dla chętnych” (1–2 zadania).
+  - Podpowiedź (jedno zdanie, naprowadza, nie podaje wyniku) tylko przy trudniejszych zadaniach.
+  - Rodzaje zadań i ich HTML: rodzaje-zadan.md (te same co w sprawdzianie). Zadanie = <section class="zadanie"
+    data-id="Z1" data-wymaganie="…">; numer na kartce = identyfikator.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ćwiczenia: «temat»</title>
+<style>) zostaje bez zmian. Klasy 1–3: <body class="kl1-3"> (większe litery i okienka),
+    klasy 4–8: <body class="kl4-8">.
+  - Podmień wszystko w nawiasach «…». Imienia dziecka NIE wpisuj: dziecko pisze je ręcznie.
+  - Zadania od łatwych do trudniejszych. Każde zadanie to <section class="zadanie" data-id="Z1" data-wymaganie="…">.
+    Numer na kartce („Zadanie 1”) = identyfikator Z1. Punkty przy zadaniu = punkty z klucza.
+  - Rodzaje zadań i ich wygląd: rodzaje-zadan.md. Niżej jest po jednym przykładzie każdego rodzaju:
+    zostaw tylko te, których używasz, i wpisz własną treść.
+  - Kod wydruku («RRRR-MM-DD-temat», ta sama nazwa co folder) stoi w nagłówku i w @page: po nim
+    /sprawdz-prace znajdzie klucz do zdjęcia kartki.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawdzian: «temat»</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  @page { @bottom-right { content: "«RRRR-MM-DD-temat» · str. " counter(page); font: 8pt system-ui, sans-serif; color: #777; } }
+  :root { --litera: 12pt; --okienko: 11mm; --kratka: 5mm; --linia: 9mm; --kolor: #14532d; --szary: #6b7280; }
+  body.kl1-3 { --litera: 15.5pt; --okienko: 13mm; --kratka: 7mm; --linia: 11mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: var(--litera);
+         line-height: 1.45; color: #111; }
+  .kartka { max-width: 180mm; margin: 0 auto; }
+  @media screen {
+    body { background: #e5e7eb; }
+    .kartka { width: 210mm; max-width: none; min-height: 297mm; margin: 8mm auto; padding: 14mm 15mm 16mm;
+              background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+    .tylko-ekran { max-width: 210mm; margin: 6mm auto 0; padding: 3mm 5mm; background: #fff8db;
+                   border: 1px solid #e6d58a; border-radius: 3mm; font-size: 11pt; }
+  }
+  @media print { .tylko-ekran { display: none; } }
+
+  /* nagłówek */
+  .naglowek { border-bottom: 2px solid var(--kolor); padding-bottom: 3mm; margin-bottom: 5mm; }
+  .naglowek h1 { margin: 0; font-size: 1.45em; color: var(--kolor); line-height: 1.2; }
+  .naglowek .dane { margin-top: 1mm; color: var(--szary); }
+  .naglowek .kod { float: right; font-size: 8pt; color: var(--szary); }
+  .naglowek .wpisz { display: flex; flex-wrap: wrap; gap: 2mm 10mm; margin-top: 3mm; }
+  .naglowek .wpisz span { white-space: nowrap; }
+  .naglowek .wpisz i { display: inline-block; border-bottom: 1.5px dotted #444; width: 55mm; height: 1em; }
+  .naglowek .wpisz i.krotko { width: 25mm; }
+  .naglowek .rada { margin: 2mm 0 0; font-size: .9em; color: #333; }
+
+  /* zadanie */
+  .zadanie { break-inside: avoid; page-break-inside: avoid; margin: 0 0 5.5mm; }
+  .zadanie h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm;
+                margin: 0 0 1.5mm; font-size: 1.05em; color: var(--kolor); }
+  .zadanie h2 .pkt { font-weight: normal; font-size: .85em; color: #333; white-space: nowrap; }
+  .zadanie h2 .pkt i { display: inline-block; width: 9mm; border-bottom: 1.5px solid #444; }
+  .zadanie p { margin: 0 0 2mm; }
+  .zadanie .uwaga { font-size: .88em; color: #333; }
+
+  /* okienko na odpowiedź i ułamek */
+  .okienko { display: inline-block; width: var(--okienko); height: calc(var(--okienko) * .8);
+             border: 1.5px solid #333; border-radius: 1.5mm; vertical-align: middle; background: #fff; }
+  .okienko.szerokie { width: calc(var(--okienko) * 2.6); }
+  .okienko.male { width: calc(var(--okienko) * .75); height: calc(var(--okienko) * .62); }
+  .ul { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+        line-height: 1.1; margin: 0 .12em; font-size: 1.05em; }
+  .ul > :last-child { border-top: 1.5px solid currentColor; padding-top: .3mm; align-self: stretch; text-align: center; }
+  .ul > :first-child { padding-bottom: .3mm; }
+  .ul .okienko { margin: .7mm 0; }
+  .przyklady { display: flex; flex-wrap: wrap; gap: 4mm 12mm; margin: 2mm 0 0; padding: 0; list-style: none; }
+  .przyklady li { white-space: nowrap; }
+  .przyklady .lit { font-weight: 600; margin-right: 1.5mm; }
+
+  /* wybór: dziecko otacza kółkiem literę */
+  .opcje { list-style: none; margin: 1mm 0 0; padding: 0; display: grid; gap: 1.5mm; }
+  .opcje.w-rzedzie { display: flex; flex-wrap: wrap; gap: 3mm 12mm; }
+  .opcje li { display: flex; align-items: center; gap: 2.5mm; }
+  .opcje .lit { display: inline-flex; justify-content: center; align-items: center; width: 1.6em; height: 1.6em;
+                font-weight: 700; }
+
+  /* prawda / fałsz */
+  table.pf { border-collapse: collapse; width: 100%; margin-top: 1mm; }
+  table.pf td, table.pf th { border: 1px solid #9aa3ad; padding: .8mm 2.5mm; vertical-align: middle; }
+  table.pf th:first-child { text-align: left; }
+  table.pf th { font-weight: 600; font-size: .85em; background: #f1f4f8; }
+  table.pf .ul { font-size: .95em; }
+  table.pf td.pf-lit { width: 14mm; text-align: center; font-weight: 700; }
+
+  /* dopasuj: dziecko wpisuje literę na kresce przy numerze */
+  .dopasuj { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin-top: 1mm; }
+  .dopasuj ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5mm; align-content: start; }
+  .dopasuj li { display: flex; align-items: center; gap: 2.5mm; min-height: 8mm; }
+  .dopasuj .kreska { display: inline-block; width: 10mm; border-bottom: 1.5px solid #333; height: 1em; }
+  .dopasuj .lit, .dopasuj .nr { font-weight: 700; min-width: 1.4em; }
+
+  /* kratka na obliczenia i linie na odpowiedź */
+  .kratka { margin: 2mm 0; border: 1px solid #b9c6d6;
+            background-image: linear-gradient(#cdd8e5 1px, transparent 1px), linear-gradient(90deg, #cdd8e5 1px, transparent 1px);
+            background-size: var(--kratka) var(--kratka); }
+  .kratka.k4 { height: calc(var(--kratka) * 4 + 1px); } .kratka.k6 { height: calc(var(--kratka) * 6 + 1px); }
+  .kratka.k8 { height: calc(var(--kratka) * 8 + 1px); } .kratka.k10 { height: calc(var(--kratka) * 10 + 1px); }
+  .linie { margin: 1mm 0; background-image: linear-gradient(transparent calc(var(--linia) - 1px), #9aa3ad 1px);
+           background-size: 100% var(--linia); }
+  .linie.l2 { height: calc(var(--linia) * 2); } .linie.l3 { height: calc(var(--linia) * 3); } .linie.l4 { height: calc(var(--linia) * 4); }
+  .odp { margin-top: 1.5mm; }
+
+  /* oś liczbowa (SVG w treści zadania) */
+  svg.os { display: block; width: 100%; max-width: 150mm; height: auto; margin: 2mm 0; }
+  svg.os text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; }
+
+  .koniec { margin-top: 8mm; text-align: center; color: var(--szary); font-size: .9em; }
+  /* karta ćwiczeń: przypomnienie, poziomy, podpowiedzi, samoocena */
+  .przypomnij { break-inside: avoid; background: #f0f7f1; border: 1.5px solid #86c595; border-radius: 3mm;
+                padding: 3mm 4.5mm; margin: 0 0 6mm; }
+  .przypomnij h2 { margin: 0 0 1.5mm; font-size: 1.05em; color: var(--kolor); }
+  .przypomnij p { margin: 0 0 1.5mm; }
+  .poziom { break-after: avoid; page-break-after: avoid; margin: 2mm 0 3mm; font-size: .82em; font-weight: 700;
+            letter-spacing: .06em; text-transform: uppercase; color: var(--kolor);
+            border-bottom: 1px solid #b7dcc0; padding-bottom: 1mm; }
+  .podpowiedz { font-size: .9em; color: #374151; border-left: 3px solid #f2c94c; padding: .5mm 0 .5mm 3mm;
+                margin: 1mm 0 2mm; }
+  .podpowiedz b { color: #92400e; }
+  .jak-poszlo { break-inside: avoid; margin-top: 8mm; border-top: 1.5px dashed #9ca3af; padding-top: 3mm;
+                display: flex; flex-wrap: wrap; align-items: center; gap: 3mm 8mm; }
+  .jak-poszlo span.wybor { border: 1.5px solid #6b7280; border-radius: 6mm; padding: 1mm 4mm; }
+</style>
+</head>
+<body class="kl4-8">
+
+<div class="tylko-ekran">Wydruk: <b>Ctrl+P</b> (Mac: <b>Cmd+P</b>), papier A4. W oknie drukowania wyłącz
+„Headers and footers” (nagłówki i stopki). Ta ramka się nie drukuje.</div>
+
+<main class="kartka">
+  <header class="naglowek">
+    <span class="kod">nr «RRRR-MM-DD-temat»</span>
+    <h1>Ćwiczenia: «temat»</h1>
+    <div class="dane">«Przedmiot» · klasa «4»</div>
+    <div class="wpisz">
+      <span>Imię: <i></i></span>
+      <span>Data: <i class="krotko"></i></span>
+    </div>
+  </header>
+
+  <section class="przypomnij">
+    <h2>Przypomnij sobie</h2>
+    <p>«Reguła albo wzór, np. Ułamek rozszerzamy, mnożąc licznik i mianownik przez tę samą liczbę.»</p>
+    <p>«Przykład: <span class="ul"><span>1</span><span>3</span></span> = <span class="ul"><span>2</span><span>6</span></span>»</p>
+  </section>
+
+  <div class="poziom">Rozgrzewka</div>
+
+  <section class="zadanie" data-id="Z1" data-wymaganie="«ID-wymagania»">
+    <h2>Zadanie 1.</h2>
+    <p>«Polecenie.» Wpisz liczby w okienka.</p>
+    <ul class="przyklady">
+      <li><span class="lit">a)</span> «…» = <span class="okienko"></span></li>
+      <li><span class="lit">b)</span> «…» = <span class="okienko"></span></li>
+      <li><span class="lit">c)</span> «…» = <span class="okienko"></span></li>
+    </ul>
+  </section>
+
+  <div class="poziom">Jak na sprawdzianie</div>
+
+  <section class="zadanie" data-id="Z2" data-wymaganie="«ID-wymagania»">
+    <h2>Zadanie 2.</h2>
+    <p>«Polecenie.» Zakreśl poprawną odpowiedź.</p>
+    <ol class="opcje w-rzedzie">
+      <li><span class="lit">A</span> «opcja»</li>
+      <li><span class="lit">B</span> «opcja»</li>
+      <li><span class="lit">C</span> «opcja»</li>
+    </ol>
+  </section>
+
+  <div class="poziom">Dla chętnych</div>
+
+  <section class="zadanie" data-id="Z3" data-wymaganie="«ID-wymagania»">
+    <h2>Zadanie 3.</h2>
+    <p>«Treść zadania tekstowego.» Obliczenia zapisz w kratkach.</p>
+    <p class="podpowiedz"><b>Podpowiedź:</b> «jedno zdanie, które naprowadza, ale nie podaje wyniku»</p>
+    <div class="kratka k6"></div>
+    <p class="odp">«Zdanie odpowiedzi z okienkiem:» <span class="okienko"></span> «jednostka».</p>
+  </section>
+
+  <div class="jak-poszlo">
+    <b>Jak mi poszło?</b> Otocz kółkiem:
+    <span class="wybor">łatwe</span> <span class="wybor">w sam raz</span> <span class="wybor">trudne</span>
+  </div>
+</main>
+</body>
+</html>

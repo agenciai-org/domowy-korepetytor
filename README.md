@@ -306,7 +306,11 @@ zostają bez zmian. Na końcu usuń folder tymczasowy.
 `skladniki/` (części etapów: sprawdzian, ćwiczenia, aplikacja) i `narzedzia/zloz-etapy.sh` (składa `etapy/`
 ze `start/`, `wiedza/`, `skladniki/` i `dodatki/`) są dla osób, które utrzymują to repozytorium. Kursant ich nie
 używa, a Claude kursanta niczego z nich nie kopiuje do pracowni i niczego z nich nie uruchamia. Po każdej zmianie
-w `start/`, `wiedza/`, `skladniki/` albo `dodatki/` opiekun składa etapy jeszcze raz skryptem.
+w `start/`, `wiedza/`, `skladniki/` albo `dodatki/` opiekun składa etapy jeszcze raz skryptem
+(`narzedzia/zloz-etapy.sh`; samo sprawdzenie bez zmian: `narzedzia/zloz-etapy.sh --sprawdz`). Pliki teczek wspólne
+dla kilku poleceń mają jedno źródło, a skrypt nadpisuje nim kopie: `jezyk-dla-wieku.md` (źródło: teczka `/wytlumacz`
+w `start/`), `rodzaje-zadan.md` i `kontrola-wydruku.md` (teczka `/sprawdzian`), `zestaw-na-tablet.md` (teczka
+`/cwiczenia`). Zmieniaj tylko źródło.
 
 ## Licencja
 

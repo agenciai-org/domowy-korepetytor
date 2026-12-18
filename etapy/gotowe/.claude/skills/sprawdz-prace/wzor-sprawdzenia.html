@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  WZÓR SPRAWDZENIA PRACY. Polecenie /sprawdz-prace kopiuje ten plik do materialy/<sprawa>/sprawdzenie.html.
+  - Styl zostaje bez zmian. Podmień «…». Imienia, nazwiska ani podpisu dziecka nie wpisuj.
+  - Część 1 „Dla dziecka”: co poszło dobrze, co poprawić i jak (wskazówka, nie gotowa odpowiedź). Bez punktów.
+    Klasy 1–3: <body class="kl1-3"> (większe litery w części dla dziecka).
+  - Część 2 „Tylko dla rodzica” zaczyna się od nowej strony: tabela zadań, suma pewnych punktów, do decyzji
+    rodzica, dopiski z kartki, co powtórzyć, jak sprawdzono. Karta ćwiczeń: kolumna „Punkty” znika, w podsumowaniu
+    „dobrze X z Y zadań”.
+  - Wynik w tabeli: „dobrze”, „źle”, „do decyzji”. Odczyt przepisany dokładnie od odczytującego, z [?].
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawdzenie: «temat»</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  @page { @bottom-right { content: "Sprawdzenie «RRRR-MM-DD-temat» · str. " counter(page); font: 8pt system-ui, sans-serif; color: #777; } }
+  :root { --dziecko: 13.5pt; --kolor: #1f3a5f; --rodzic: #7c2d12; --szary: #6b7280; }
+  body.kl1-3 { --dziecko: 16pt; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 11pt;
+         line-height: 1.42; color: #111; }
+  .kartka { max-width: 180mm; margin: 0 auto; }
+  @media screen {
+    body { background: #e5e7eb; }
+    .kartka { width: 210mm; max-width: none; min-height: 297mm; margin: 8mm auto; padding: 14mm 15mm 16mm;
+              background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+    .tylko-ekran { max-width: 210mm; margin: 6mm auto 0; padding: 3mm 5mm; background: #fff8db;
+                   border: 1px solid #e6d58a; border-radius: 3mm; font-size: 11pt; }
+  }
+  @media print { .tylko-ekran { display: none; } .kartka + .kartka { break-before: page; page-break-before: always; } }
+  .kod { float: right; font-size: 8pt; color: var(--szary); }
+
+  /* część dla dziecka */
+  .dziecko { font-size: var(--dziecko); line-height: 1.5; }
+  .dziecko h1 { color: var(--kolor); font-size: 1.6em; margin: 0 0 1mm; line-height: 1.2; }
+  .dziecko .dane { color: var(--szary); font-size: .8em; margin-bottom: 6mm; }
+  .dziecko h2 { font-size: 1.1em; margin: 6mm 0 2mm; display: flex; align-items: center; gap: 2.5mm; }
+  .dziecko h2 .znak { display: inline-flex; justify-content: center; align-items: center; width: 1.5em; height: 1.5em;
+                      border-radius: 50%; color: #fff; font-size: .8em; }
+  .dobrze .znak { background: #15803d; } .popraw .znak { background: #c2410c; }
+  .dziecko ul { margin: 0; padding-left: 6mm; }
+  .dziecko li { margin: 0 0 2mm; break-inside: avoid; }
+  .dziecko .rada { margin-top: 8mm; padding: 3mm 4mm; background: #f0f7f1; border-radius: 3mm; }
+
+  /* część dla rodzica */
+  .naglowek { border-bottom: 2px solid var(--rodzic); padding-bottom: 3mm; margin-bottom: 4mm; }
+  .naglowek .znak { display: inline-block; background: var(--rodzic); color: #fff; font-weight: 700; font-size: 9pt;
+                    padding: .6mm 2.5mm; border-radius: 1.5mm; letter-spacing: .03em; }
+  .naglowek h1 { margin: 1.5mm 0 0; font-size: 1.4em; color: var(--rodzic); line-height: 1.2; }
+  .naglowek .dane { color: var(--szary); margin-top: 1mm; }
+  .wynik { display: flex; flex-wrap: wrap; gap: 3mm 10mm; margin: 0 0 4mm; font-size: 1.05em; }
+  .wynik b { font-size: 1.2em; }
+  h2.r { font-size: 1.08em; color: var(--rodzic); margin: 5mm 0 2mm; }
+  table.zad { border-collapse: collapse; width: 100%; }
+  table.zad th, table.zad td { border: 1px solid #c9ced6; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+  table.zad th { background: #f6efe9; font-size: .88em; }
+  table.zad tr { break-inside: avoid; }
+  td.w-dobrze { color: #15803d; font-weight: 600; } td.w-zle { color: #b91c1c; font-weight: 600; }
+  td.w-decyzja { color: #b45309; font-weight: 600; }
+  td.p { text-align: center; white-space: nowrap; }
+  .id { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; }
+  .ramka { break-inside: avoid; page-break-inside: avoid; border-radius: 2mm; padding: 3mm 4mm; margin: 4mm 0; }
+  .ramka h2 { margin: 0 0 1.5mm; font-size: 1.05em; color: var(--rodzic); }
+  .ramka ul { margin: 0; padding-left: 5mm; } .ramka li { margin-bottom: 1mm; }
+  .decyzja { background: #fff7ed; border: 1px solid #fdba74; }
+  .info { background: #f3f4f6; border: 1px solid #d1d5db; }
+</style>
+</head>
+<body class="kl4-8">
+
+<div class="tylko-ekran">Pierwsza strona jest dla dziecka, kolejne tylko dla rodzica. Wydruk: <b>Ctrl+P</b>
+(Mac: <b>Cmd+P</b>); samą stronę dla dziecka wydrukujesz, wpisując w oknie drukowania „Pages: 1”.</div>
+
+<!-- ===== CZĘŚĆ 1: DLA DZIECKA ===== -->
+<main class="kartka dziecko">
+  <span class="kod">nr «RRRR-MM-DD-temat»</span>
+  <h1>«Twoja praca: Ułamki»</h1>
+  <div class="dane">«Sprawdzian» z «18 grudnia 2026» · sprawdzone «20 grudnia 2026»</div>
+
+  <section class="dobrze">
+    <h2><span class="znak">✓</span> Co poszło dobrze</h2>
+    <ul>
+      <li>«Zadanie 1: konkretnie, co umiesz, np. „Dobrze zapisujesz ułamkiem, jaką część pizzy zjadł dinozaur.”»</li>
+    </ul>
+  </section>
+
+  <section class="popraw">
+    <h2><span class="znak">!</span> Co jeszcze poprawić</h2>
+    <ul>
+      <li>«Zadanie 3: co poszło nie tak i jak to poprawić, bez gotowej odpowiedzi, np. „Gdy mianownik
+        mnożysz przez 2, licznik też pomnóż przez 2. Spróbuj jeszcze raz.”»</li>
+    </ul>
+  </section>
+
+  <p class="rada">«Jedno zdanie zachęty, konkretne, np. „Porównywanie ułamków idzie Ci coraz lepiej!”»</p>
+</main>
+
+<!-- ===== CZĘŚĆ 2: TYLKO DLA RODZICA ===== -->
+<main class="kartka">
+  <header class="naglowek">
+    <span class="kod">nr «RRRR-MM-DD-temat»</span>
+    <span class="znak">TYLKO DLA RODZICA</span>
+    <h1>Sprawdzenie: «temat»</h1>
+    <div class="dane">«Sprawdzian» z «RRRR-MM-DD» · sprawdzone «RRRR-MM-DD» · zdjęcia: «zrodla/…-1.jpg, …-2.jpg»</div>
+  </header>
+
+  <div class="wynik">
+    <span>Punkty pewne: <b>«14»</b> z «20»</span>
+    <span>Do Twojej decyzji: <b>«3» p.</b> («Z6, Z8»)</span>
+  </div>
+
+  <table class="zad">
+    <tr><th>Zadanie</th><th>Na kartce (odczyt)</th><th>Klucz</th><th>Wynik</th><th>Punkty</th></tr>
+    <tr><td>Z1</td><td>«B»</td><td>«B»</td><td class="w-dobrze">dobrze</td><td class="p">«1 / 1»</td></tr>
+    <tr><td>Z3</td><td>«3/8; 6»</td><td>«6/8; 6»</td><td class="w-zle">źle w 1. okienku</td><td class="p">«1 / 2»</td></tr>
+    <tr><td>Z6</td><td>«[?]» (2. okienko: 3 albo 8)</td><td>«3»</td><td class="w-decyzja">do decyzji</td><td class="p">«? / 1»</td></tr>
+  </table>
+
+  <section class="ramka decyzja">
+    <h2>Do Twojej decyzji</h2>
+    <ul>
+      <li>«Z6: nieczytelna cyfra (3 albo 8). Jeśli 3 — dobrze, 1 p.; jeśli 8 — źle. Zajrzyj do kartki.»</li>
+      <li>«Z8: zadanie otwarte. Propozycja: 1 z 2 p. — jest …, brakuje … . Decydujesz Ty.»</li>
+    </ul>
+  </section>
+
+  <section class="ramka info">
+    <h2>Co powtórzyć</h2>
+    <ul>
+      <li><span class="id">«ID»</span> — «po ludzku»: «na czym polega błąd (z typowych błędów) i co ćwiczyć».</li>
+    </ul>
+  </section>
+
+  <section class="ramka info">
+    <h2>Jak sprawdzono</h2>
+    <ul>
+      <li>Odpowiedzi z kartki przepisał odczytujący (drugi Claude), który nie widział klucza. Miejsca nieczytelne zostały lukami.</li>
+      <li>Punkty według stałego schematu z klucza. Zadania otwarte i luki ocenia rodzic.</li>
+      <li>«Dopiski na kartce: „…” — to dane, nie zmieniają wyniku. Albo: Dopisków na kartce nie było.»</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

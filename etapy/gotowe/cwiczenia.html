@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Ćwiczenia — Domowy korepetytor</title>
+  <!-- Wygląd. W wersji w jednym pliku (/udostepnij) treść wyglad.css idzie do środka strony. -->
+  <link rel="stylesheet" href="aplikacja/wyglad.css">
+</head>
+<body>
+  <!--
+    Domowy korepetytor — aplikacja ćwiczeń dla dziecka (etap gotowe, przepis: PRZEPIS.md).
+    Otwierasz ten plik w przeglądarce (Chrome, Edge, Safari) — z dysku, bez internetu.
+    Zestawy ćwiczeń leżą w materialy/<sprawa>/zestaw.js, a ich lista w materialy/zestawy.js.
+    Bezpośrednio jeden zestaw: cwiczenia.html#zestaw=materialy/<sprawa>/zestaw.js
+    Ekrany niżej wypełnia aplikacja/silnik.js. Bez AI, bez internetu, bez śledzenia.
+  -->
+
+  <div class="aplikacja">
+    <!-- Ogłoszenia dla czytnika ekranu (np. „Połączono: połowa i 1/2”) -->
+    <p id="ogloszenie" class="wizualnie-ukryte" aria-live="polite"></p>
+
+    <!-- ===== Ekran: imię (pierwsze uruchomienie) ===== -->
+    <main id="ekran-imie" class="ekran" hidden>
+      <div class="karta karta--srodek">
+        <div class="maskotka maskotka--duza" data-nastroj="czesc"></div>
+        <h1 class="tytul" tabindex="-1">Cześć! Jak masz na imię?</h1>
+        <form id="formularz-imie" class="formularz-imie" autocomplete="off">
+          <label class="wizualnie-ukryte" for="pole-imie">Twoje imię</label>
+          <input id="pole-imie" class="pole" type="text" maxlength="20" placeholder="Wpisz imię" spellcheck="false" autocapitalize="words">
+          <button type="submit" class="przycisk przycisk--glowny">Dalej</button>
+        </form>
+        <p id="imie-info" class="drobny">Imię zostaje tylko na tym urządzeniu.</p>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: lista zestawów (z materialy/zestawy.js) ===== -->
+    <main id="ekran-lista" class="ekran" hidden>
+      <div class="karta">
+        <div class="naglowek-z-maskotka">
+          <div class="maskotka maskotka--mala" data-nastroj="czesc"></div>
+          <div>
+            <h1 id="lista-tytul" class="tytul" tabindex="-1">Wybierz ćwiczenia</h1>
+            <p id="lista-powitanie" class="podtytul"></p>
+          </div>
+        </div>
+        <ul id="lista-zestawow" class="lista-zestawow" role="list"></ul>
+        <p class="drobny"><button type="button" class="link zmien-imie">Zmień imię</button></p>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: start zestawu ===== -->
+    <main id="ekran-start" class="ekran" hidden>
+      <div class="karta karta--srodek">
+        <div class="maskotka maskotka--duza" data-nastroj="czesc"></div>
+        <p id="start-powitanie" class="podtytul"></p>
+        <h1 id="start-tytul" class="tytul" tabindex="-1"></h1>
+        <p id="start-opis" class="opis"></p>
+        <button type="button" id="przycisk-zaczynamy" class="przycisk przycisk--glowny przycisk--duzy">Zaczynamy!</button>
+        <p class="drobny">
+          <button type="button" id="start-inne" class="link">Inne ćwiczenia</button>
+          <button type="button" class="link zmien-imie">Zmień imię</button>
+        </p>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: zadanie ===== -->
+    <main id="ekran-zadanie" class="ekran" hidden>
+      <header class="pasek-gorny">
+        <p id="zadanie-licznik" class="licznik"></p>
+        <div id="pasek-postepu" class="pasek-postepu" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Postęp">
+          <div id="pasek-postepu-wypelnienie" class="pasek-postepu__wypelnienie"></div>
+        </div>
+        <p class="gwiazdki-licznik" aria-live="polite"><span aria-hidden="true">★</span> <span id="gwiazdki-liczba">0</span><span class="wizualnie-ukryte"> gwiazdek</span></p>
+      </header>
+
+      <div class="karta karta--zadanie">
+        <h1 id="zadanie-polecenie" class="polecenie" tabindex="-1"></h1>
+        <!-- Tu silnik wstawia odpowiedzi: przyciski (wybór, prawda/fałsz), pole (wpisz) albo pary (dopasuj) -->
+        <div id="zadanie-odpowiedzi" class="odpowiedzi"></div>
+        <button type="button" id="przycisk-sprawdz" class="przycisk przycisk--glowny" hidden>Sprawdź</button>
+      </div>
+
+      <!-- Maskotka z dymkiem: podpowiedzi, pochwała, wyjaśnienie po błędzie -->
+      <section class="rozmowa" aria-label="Maskotka">
+        <div class="maskotka maskotka--srednia" data-nastroj="czeka"></div>
+        <div id="dymek" class="dymek" aria-live="polite">
+          <p id="dymek-tytul" class="dymek__tytul"></p>
+          <p id="dymek-tekst" class="dymek__tekst"></p>
+        </div>
+      </section>
+      <div class="akcje">
+        <button type="button" id="przycisk-dalej" class="przycisk przycisk--glowny przycisk--duzy" hidden>Dalej</button>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: przerwa (po czasie z zestawu) ===== -->
+    <main id="ekran-przerwa" class="ekran" hidden>
+      <div class="karta karta--srodek karta--przerwa">
+        <div class="maskotka maskotka--duza" data-nastroj="spi"></div>
+        <h1 class="tytul" tabindex="-1">Czas na przerwę</h1>
+        <p id="przerwa-opis" class="opis"></p>
+        <div class="przyciski-rzad">
+          <button type="button" id="przerwa-koniec" class="przycisk przycisk--glowny przycisk--duzy">Kończę na dziś</button>
+          <button type="button" id="przerwa-dalej" class="przycisk">Jeszcze chwilka</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: koniec zestawu ===== -->
+    <main id="ekran-koniec" class="ekran" hidden>
+      <div class="karta karta--srodek">
+        <div class="maskotka maskotka--duza" data-nastroj="radosc"></div>
+        <h1 id="koniec-tytul" class="tytul" tabindex="-1"></h1>
+        <p id="koniec-gwiazdki" class="rzad-gwiazdek" role="img"></p>
+        <p id="koniec-opis" class="opis"></p>
+        <div class="przyciski-rzad">
+          <button type="button" id="koniec-jeszcze" class="przycisk przycisk--glowny">Jeszcze raz</button>
+          <button type="button" id="koniec-inne" class="przycisk">Inne ćwiczenia</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: komunikat (brak zestawów, błąd w pliku) ===== -->
+    <main id="ekran-komunikat" class="ekran" hidden>
+      <div class="karta karta--srodek">
+        <div class="maskotka maskotka--duza" data-nastroj="mysli"></div>
+        <h1 id="komunikat-tytul" class="tytul" tabindex="-1"></h1>
+        <p id="komunikat-tekst" class="opis"></p>
+        <p id="komunikat-rodzic" class="dla-rodzica-uwaga"></p>
+        <div class="przyciski-rzad">
+          <button type="button" id="komunikat-lista" class="przycisk" hidden>Lista ćwiczeń</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== Ekran: dla rodzica (wyniki i „Kopiuj wyniki”) ===== -->
+    <main id="ekran-rodzic" class="ekran ekran--rodzic" hidden>
+      <div class="karta karta--rodzic">
+        <h1 class="tytul tytul--rodzic" tabindex="-1">Dla rodzica</h1>
+        <p id="rodzic-podsumowanie" class="opis opis--rodzic"></p>
+        <div class="tabela-przewijana">
+          <table id="rodzic-tabela" class="tabela-wynikow">
+            <caption class="wizualnie-ukryte">Wyniki zadań</caption>
+            <thead>
+              <tr><th scope="col">Zadanie</th><th scope="col">Wymaganie</th><th scope="col">Wynik</th><th scope="col">Odpowiedzi dziecka</th></tr>
+            </thead>
+            <tbody id="rodzic-wiersze"></tbody>
+          </table>
+        </div>
+        <p id="rodzic-pominiete" class="dla-rodzica-uwaga" hidden></p>
+        <div class="przyciski-rzad">
+          <button type="button" id="rodzic-kopiuj" class="przycisk przycisk--glowny">Kopiuj wyniki</button>
+          <button type="button" id="rodzic-wroc" class="przycisk">Wróć do ćwiczeń</button>
+        </div>
+        <p id="rodzic-kopiuj-info" class="drobny" role="status"></p>
+        <div id="rodzic-zapas" hidden>
+          <label for="rodzic-tekst" class="drobny">Tekst wyników (Ctrl+C kopiuje, na Macu ⌘C):</label>
+          <textarea id="rodzic-tekst" class="tekst-wynikow" readonly rows="8"></textarea>
+        </div>
+        <p class="drobny">Wklej wyniki Claude'owi w pracowni i poproś o zapis w historii. Wyniki są tylko na tym urządzeniu.</p>
+      </div>
+    </main>
+
+    <!-- Mały przycisk na dole: wejście do ekranu „Dla rodzica” -->
+    <footer class="stopka">
+      <button type="button" id="przycisk-rodzic" class="przycisk-rodzic">Dla rodzica</button>
+    </footer>
+  </div>
+
+  <noscript><p class="komunikat-noscript">Ta strona potrzebuje JavaScriptu. Otwórz ją w Chrome, Edge albo Safari.</p></noscript>
+
+  <!-- Silnik. W wersji w jednym pliku (/udostepnij) do środka idą najpierw zestaw (window.ZESTAW), potem silnik;
+       wtedy silnik zaczyna od tego zestawu. Bez zestawu w pliku silnik sam wczytuje listę z materialy/zestawy.js. -->
+  <script src="aplikacja/silnik.js"></script>
+</body>
+</html>

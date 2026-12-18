@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  WZÓR ODPOWIEDZI DO KARTY ĆWICZEŃ (dla rodzica). Polecenie /cwiczenia kopiuje ten plik do
+  materialy/<sprawa>/odpowiedzi.html.
+  - Styl zostaje bez zmian. Podmień «…». Imienia dziecka nie wpisuj. Punktów nie ma.
+  - Tabela „Szybkie sprawdzanie”: odpowiedź w zapisie z rodzaje-zadan.md.
+  - Przy zadaniu: odpowiedź, jak pomóc (pytanie naprowadzające, nie gotowy wynik), wymaganie (identyfikator
+    i „po ludzku” z wiedza/), typowy błąd i co wtedy ćwiczyć.
+  - „Przed sprawdzianem przećwicz”: 2–3 punkty dla rodzica.
+  - „Kontrola”: wynik sprawdzającego; bez niego napisz wprost, że karta nie była niezależnie sprawdzona.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odpowiedzi: «temat»</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  @page { @bottom-right { content: "Odpowiedzi «RRRR-MM-DD-temat» · str. " counter(page); font: 8pt system-ui, sans-serif; color: #777; } }
+  :root { --kolor: #14532d; --szary: #6b7280; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.5pt;
+         line-height: 1.38; color: #111; }
+  .kartka { max-width: 180mm; margin: 0 auto; }
+  @media screen {
+    body { background: #e5e7eb; }
+    .kartka { width: 210mm; max-width: none; min-height: 297mm; margin: 8mm auto; padding: 14mm 15mm 16mm;
+              background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+    .tylko-ekran { max-width: 210mm; margin: 6mm auto 0; padding: 3mm 5mm; background: #fff8db;
+                   border: 1px solid #e6d58a; border-radius: 3mm; font-size: 11pt; }
+  }
+  @media print { .tylko-ekran { display: none; } }
+
+  .naglowek { border-bottom: 2px solid var(--kolor); padding-bottom: 3mm; margin-bottom: 5mm; }
+  .naglowek .znak { display: inline-block; background: var(--kolor); color: #fff; font-weight: 700; font-size: 9pt;
+                    padding: .6mm 2.5mm; border-radius: 1.5mm; letter-spacing: .03em; }
+  .naglowek h1 { margin: 1.5mm 0 0; font-size: 1.5em; color: var(--kolor); line-height: 1.2; }
+  .naglowek .dane { color: var(--szary); margin-top: 1mm; }
+  .naglowek .kod { float: right; font-size: 8pt; color: var(--szary); }
+
+  h2 { font-size: 1.1em; color: var(--kolor); margin: 6mm 0 2mm; }
+  table.szybko { border-collapse: collapse; width: 100%; }
+  table.szybko th, table.szybko td { border: 1px solid #c9ced6; padding: 1.4mm 2.5mm; text-align: left; vertical-align: top; }
+  table.szybko th { background: #eaf4ec; font-size: .9em; }
+  table.szybko td.p { text-align: center; width: 18mm; white-space: nowrap; }
+  table.szybko td.z { width: 16mm; font-weight: 700; }
+  table.szybko tr.suma td { font-weight: 700; background: #f5faf6; }
+
+  .zad { break-inside: avoid; page-break-inside: avoid; border: 1px solid #d6d9de; border-left: 4px solid var(--kolor);
+         border-radius: 2mm; padding: 2mm 3.5mm; margin: 0 0 3mm; }
+  .zad h3 { margin: 0 0 1.5mm; font-size: 1em; display: flex; justify-content: space-between; gap: 4mm; }
+  .zad h3 span { font-weight: normal; color: var(--szary); white-space: nowrap; }
+  .zad dl { display: grid; grid-template-columns: 28mm 1fr; gap: .6mm 3mm; margin: 0; }
+  .zad dt { font-weight: 600; color: #374151; }
+  .zad dd { margin: 0; }
+  .zad .id { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; }
+
+  .ul { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+        line-height: 1.1; margin: 0 .1em; }
+  .ul > :last-child { border-top: 1.3px solid currentColor; padding-top: .3mm; align-self: stretch; text-align: center; }
+
+  .ramka { break-inside: avoid; page-break-inside: avoid; border-radius: 2mm; padding: 3mm 4mm; margin: 4mm 0; }
+  .ramka h2 { margin: 0 0 1.5mm; }
+  .ramka ul { margin: 0; padding-left: 5mm; }
+  .decyzja { background: #fff7ed; border: 1px solid #fdba74; }
+  .kontrola { background: #f0f7f1; border: 1px solid #9fd3a9; }
+  .kontrola.brak { background: #fef2f2; border-color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<div class="tylko-ekran">Odpowiedzi dla rodzica: nie dawaj ich dziecku przed ćwiczeniami. Wydruk: <b>Ctrl+P</b> (Mac: <b>Cmd+P</b>).</div>
+
+<main class="kartka">
+  <header class="naglowek">
+    <span class="kod">nr «RRRR-MM-DD-temat»</span>
+    <span class="znak">TYLKO DLA RODZICA</span>
+    <h1>Odpowiedzi: ćwiczenia «temat»</h1>
+    <div class="dane">«Przedmiot» · klasa «4» · plik wymagań: «wiedza/…md»</div>
+  </header>
+
+  <h2>Szybkie sprawdzanie</h2>
+  <table class="szybko">
+    <tr><th>Zadanie</th><th>Odpowiedź</th></tr>
+    <tr><td class="z">Z1</td><td>«a) 4; b) 9; c) 12»</td></tr>
+    <tr><td class="z">Z2</td><td>«B»</td></tr>
+  </table>
+
+  <h2>Zadanie po zadaniu</h2>
+
+  <section class="zad" data-id="Z1">
+    <h3>Z1 (zadanie 1) <span>rozgrzewka</span></h3>
+    <dl>
+      <dt>Odpowiedź</dt><dd>«…»</dd>
+      <dt>Jak pomóc</dt><dd>«Pytanie naprowadzające, np. „Przez ile pomnożyłaś mianownik? To samo zrób z licznikiem.”»</dd>
+      <dt>Wymaganie</dt><dd><span class="id">«ID»</span> — «po ludzku»</dd>
+      <dt>Typowy błąd</dt><dd>«Jaki i skąd się bierze.» Co ćwiczyć: «konkretnie».</dd>
+    </dl>
+  </section>
+
+  <!-- … kolejne zadania tak samo … -->
+
+  <section class="ramka decyzja">
+    <h2>Przed sprawdzianem przećwicz</h2>
+    <ul>
+      <li>«Gdy były błędy w Z1–Z2: …»</li>
+      <li>«Gdy były błędy w zadaniach „dla chętnych”: …»</li>
+    </ul>
+  </section>
+
+  <section class="ramka kontrola">
+    <h2>Kontrola</h2>
+    <p>«Sprawdzający rozwiązał kartę bez odpowiedzi: zgodność w 8 z 8 zadań. Szczegóły: kontrola.md.»</p>
+  </section>
+  <!-- Bez sprawdzającego zamień powyższą ramkę na:
+  <section class="ramka kontrola brak"><h2>Kontrola</h2><p>Ta karta nie była niezależnie sprawdzona
+  (w pracowni nie ma sprawdzającego). Rozwiąż ją sam, zanim dasz dziecku.</p></section> -->
+</main>
+</body>
+</html>

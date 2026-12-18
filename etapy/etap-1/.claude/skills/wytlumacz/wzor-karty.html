@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  WZÓR KARTY WYJAŚNIENIA (kartka dla dziecka). Polecenie /wytlumacz kopiuje ten plik do
+  materialy/<sprawa>/karta-wyjasnienia.html i podmienia treść. Zasady:
+  - Styl (<style>) zostaje bez zmian. Klasy 1–3: <body class="kl1-3"> (większe litery i okienka),
+    klasy 4–8: <body class="kl4-8">.
+  - Podmień wszystko w nawiasach «…». Imienia dziecka NIE wpisuj. Komentarze <!- - … - -> możesz zostawić albo usunąć.
+  - Kolejność części zostaje: Po co ci to? → Krok po kroku → Przykład rozwiązany → Zapamiętaj → Sprawdź się.
+  - Kroków 2–5 (klasy 1–3: 3–4). Każdy krok to jedna myśl: najpierw sytuacja z zainteresowań dziecka, potem nazwa
+    i reguła. Rysunek tylko prosty (prostokąt podzielony na części, okienka, oś liczbowa w SVG).
+  - „Sprawdź się”: dokładnie trzy krótkie zadania z jedną dobrą odpowiedzią, od najłatwiejszego, na innych liczbach
+    i przykładach niż w krokach. Odpowiedzi tylko w odpowiedzi.html (wzór na końcu tego pliku).
+  - Karta mieści się na 1–2 stronach A4 (klasy 4–8 najwyżej 3). Gdy się nie mieści, tematy są dwa.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karta wyjaśnienia: «temat»</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  @page { @bottom-right { content: "«RRRR-MM-DD-temat» · str. " counter(page); font: 8pt system-ui, sans-serif; color: #777; } }
+  :root { --litera: 12.5pt; --okienko: 11mm; --kratka: 5mm; --linia: 9mm; --kolor: #1f3a5f; --szary: #6b7280;
+          --tlo-po-co: #eef4fb; --tlo-zapamietaj: #fff6dc; --zaznaczone: #f4b860; }
+  body.kl1-3 { --litera: 15.5pt; --okienko: 13mm; --kratka: 7mm; --linia: 11mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: var(--litera);
+         line-height: 1.45; color: #111; }
+  body.kl1-3 { line-height: 1.55; }
+  .kartka { max-width: 180mm; margin: 0 auto; }
+  @media screen {
+    body { background: #e5e7eb; }
+    .kartka { width: 210mm; max-width: none; min-height: 297mm; margin: 8mm auto; padding: 14mm 15mm 16mm;
+              background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+    .tylko-ekran { max-width: 210mm; margin: 6mm auto 0; padding: 3mm 5mm; background: #fff8db;
+                   border: 1px solid #e6d58a; border-radius: 3mm; font-size: 11pt; }
+  }
+  @media print { .tylko-ekran { display: none; } }
+  p { margin: 0 0 2mm; }
+
+  /* nagłówek */
+  .naglowek { border-bottom: 2px solid var(--kolor); padding-bottom: 3mm; margin-bottom: 5mm; }
+  .naglowek .dane { color: var(--szary); font-size: .85em; }
+  .naglowek h1 { margin: 1mm 0 0; font-size: 1.55em; color: var(--kolor); line-height: 1.2; }
+  .naglowek .w-skrocie { margin: 2mm 0 0; }
+
+  /* części karty */
+  h2.dzial { font-size: 1.1em; color: var(--kolor); margin: 6mm 0 2.5mm; break-after: avoid; page-break-after: avoid; }
+  .ramka { border-radius: 2.5mm; padding: 3mm 4.5mm; margin: 0 0 5mm; break-inside: avoid; page-break-inside: avoid; }
+  .ramka h2 { font-size: 1.05em; margin: 0 0 1.5mm; color: var(--kolor); }
+  .ramka p:last-child, .ramka ul:last-child { margin-bottom: 0; }
+  .po-co { background: var(--tlo-po-co); border-left: 2mm solid var(--kolor); }
+  .zapamietaj { background: var(--tlo-zapamietaj); border: 1.5px solid #e0b84a; }
+  .zapamietaj ul { margin: 0; padding-left: 5mm; }
+  .zapamietaj li { margin-bottom: 1mm; }
+
+  /* krok po kroku */
+  .krok { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; margin: 0 0 4.5mm; break-inside: avoid; page-break-inside: avoid; }
+  .krok .nr { width: 8mm; height: 8mm; border-radius: 50%; background: var(--kolor); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: .95em; }
+  body.kl1-3 .krok { grid-template-columns: 11mm 1fr; }
+  body.kl1-3 .krok .nr { width: 10mm; height: 10mm; }
+  .krok h3 { margin: .6mm 0 1mm; font-size: 1em; }
+
+  /* przykład rozwiązany */
+  .przyklad { border: 1.5px solid #9aa3ad; border-radius: 2.5mm; padding: 3mm 4.5mm; margin: 0 0 5mm;
+              break-inside: avoid; page-break-inside: avoid; }
+  .przyklad .polecenie { font-weight: 600; }
+  .przyklad ol { margin: 1.5mm 0 2mm; padding-left: 6mm; }
+  .przyklad li { margin-bottom: 1mm; }
+  .przyklad .wynik { margin: 0; padding-top: 2mm; border-top: 1px dashed #9aa3ad; }
+
+  /* rysunki: prostokąt podzielony na części (np. ułamki), okienka, ułamek, oś liczbowa */
+  .czesci { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); width: min(100%, 110mm); height: 12mm;
+            border: 1.8px solid #111; margin: 2mm 0 2.5mm; }
+  .czesci > i { border-left: 1.2px solid #111; }
+  .czesci > i:first-child { border-left: 0; }
+  .czesci > i.z { background: var(--zaznaczone); }
+  body.kl1-3 .czesci { height: 15mm; }
+  .okienko { display: inline-block; width: var(--okienko); height: calc(var(--okienko) * .8);
+             border: 1.5px solid #333; border-radius: 1.5mm; vertical-align: middle; background: #fff; }
+  .okienko.szerokie { width: calc(var(--okienko) * 2.6); }
+  .okienko.male { width: calc(var(--okienko) * .75); height: calc(var(--okienko) * .62); }
+  .ul { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+        line-height: 1.15; margin: 0 .12em; font-size: 1.05em; }
+  .ul > :last-child { border-top: 1.5px solid currentColor; padding-top: .5mm; align-self: stretch; text-align: center; }
+  .ul > :first-child { padding-bottom: .5mm; }
+  .ul .okienko { margin: .7mm 0; }
+  svg.os { display: block; width: 100%; max-width: 165mm; height: auto; margin: 2mm 0; }
+  svg.os text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; }
+
+  /* sprawdź się */
+  .zadanie { break-inside: avoid; page-break-inside: avoid; margin: 0 0 5mm; }
+  .zadanie h3 { margin: 0 0 1.5mm; font-size: 1em; font-weight: 600; }
+  .opcje { list-style: none; margin: 1mm 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3mm 12mm; }
+  .opcje li { display: flex; align-items: center; gap: 2.5mm; }
+  .opcje .lit { font-weight: 700; }
+  .linie { margin: 1mm 0; background-image: linear-gradient(transparent calc(var(--linia) - 1px), #9aa3ad 1px);
+           background-size: 100% var(--linia); }
+  .linie.l1 { height: var(--linia); } .linie.l2 { height: calc(var(--linia) * 2); }
+  .kratka { margin: 2mm 0; border: 1px solid #b9c6d6;
+            background-image: linear-gradient(#cdd8e5 1px, transparent 1px), linear-gradient(90deg, #cdd8e5 1px, transparent 1px);
+            background-size: var(--kratka) var(--kratka); }
+  .kratka.k4 { height: calc(var(--kratka) * 4 + 1px); } .kratka.k6 { height: calc(var(--kratka) * 6 + 1px); }
+  .koniec { margin-top: 6mm; text-align: center; color: var(--szary); font-size: .9em; }
+
+  /* odpowiedzi.html (wydruk dla rodzica) */
+  .dla-rodzica .naglowek h1 { font-size: 1.4em; }
+  .odpowiedz { break-inside: avoid; page-break-inside: avoid; border: 1px solid #9aa3ad; border-radius: 2mm;
+               padding: 2.5mm 4mm; margin: 0 0 3mm; }
+  .odpowiedz .wynik { font-weight: 700; }
+  .lista { margin: 0 0 4mm; padding-left: 6mm; }
+  .lista li { margin-bottom: 1.5mm; }
+  .wymaganie { font-size: .85em; color: #333; }
+  .wymaganie code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95em; }
+</style>
+</head>
+<body class="kl4-8">
+
+<div class="tylko-ekran">Wydruk: <b>Ctrl+P</b> (Mac: <b>Cmd+P</b>), papier A4. W oknie drukowania wyłącz
+„Headers and footers” (nagłówki i stopki), żeby na kartce nie było adresu pliku. Ta ramka się nie drukuje.</div>
+
+<main class="kartka">
+  <header class="naglowek">
+    <div class="dane">Karta wyjaśnienia · «Przedmiot» · klasa «4»</div>
+    <h1>«Temat prostymi słowami, np. Co to jest ułamek?»</h1>
+    <p class="w-skrocie">«Jedno–dwa zdania na „ty”: czego się dowiesz, np. Dowiesz się, jak zapisać część czegoś liczbą.»</p>
+  </header>
+
+  <!-- PO CO: gdzie to się przydaje poza szkołą; prawdziwie, z motywem z karty dziecka, bez naciągania -->
+  <section class="ramka po-co">
+    <h2>Po co ci to?</h2>
+    <p>«Dwa–trzy zdania o tym, gdzie to widać na co dzień albo w tym, co dziecko lubi.»</p>
+  </section>
+
+  <h2 class="dzial">Krok po kroku</h2>
+
+  <!-- KROK: najpierw sytuacja, potem nazwa i reguła. Rysunek tylko, gdy pokazuje lepiej niż słowa. -->
+  <section class="krok">
+    <div class="nr">1</div>
+    <div>
+      <h3>«Tytuł kroku»</h3>
+      <p>«Sytuacja z zainteresowań dziecka, np. podział czegoś na równe części.»</p>
+      <!-- RYSUNEK (zostaw albo usuń): prostokąt na --n równych części; klasa "z" = część zaznaczona -->
+      <div class="czesci" style="--n: 4" role="img" aria-label="«opis rysunku»"><i class="z"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="krok">
+    <div class="nr">2</div>
+    <div>
+      <h3>«Tytuł kroku»</h3>
+      <p>«Nazwa i reguła, wyjaśnione na sytuacji z kroku 1. Termin z wymagania raz, z wyjaśnieniem.»</p>
+      <p>«Zapis, np.» <span class="ul"><span>«1»</span><span>«4»</span></span> «– jak się go czyta.»</p>
+    </div>
+  </section>
+
+  <section class="krok">
+    <div class="nr">3</div>
+    <div>
+      <h3>«Tytuł kroku»</h3>
+      <p>«Jak to zrobić samemu, krok po kroku.»</p>
+    </div>
+  </section>
+
+  <h2 class="dzial">Przykład rozwiązany</h2>
+
+  <!-- PRZYKŁAD: zapisany tak, jak dziecko ma go zapisać w zeszycie. Klasy 4–8 w zadaniu rachunkowym:
+       dane, szukane, obliczenie, odpowiedź. -->
+  <section class="przyklad">
+    <p class="polecenie">«Treść przykładowego zadania.»</p>
+    <ol>
+      <li>«Pierwszy krok rozwiązania.»</li>
+      <li>«Drugi krok rozwiązania.»</li>
+    </ol>
+    <p class="wynik"><b>Odpowiedź:</b> «pełnym zdaniem»</p>
+  </section>
+
+  <section class="ramka zapamietaj">
+    <h2>Zapamiętaj</h2>
+    <ul>
+      <li>«Jedno zdanie albo zapis do zapamiętania (1–3 punkty).»</li>
+    </ul>
+  </section>
+
+  <h2 class="dzial">Sprawdź się</h2>
+
+  <!-- TRZY ZADANIA: jedna dobra odpowiedź, bez punktów, od najłatwiejszego. Do wyboru: okienka, wybór (A, B, C),
+       krótka odpowiedź na linii. Przy liczeniu kratka. -->
+  <section class="zadanie" data-id="Z1" data-wymaganie="«ID-wymagania»">
+    <h3>1. «Polecenie.» Wpisz liczby w okienka.</h3>
+    <p>«Zadanie z okienkami, np.» <span class="ul"><span class="okienko male"></span><span class="okienko male"></span></span></p>
+  </section>
+
+  <section class="zadanie" data-id="Z2" data-wymaganie="«ID-wymagania»">
+    <h3>2. «Polecenie.» Otocz kółkiem dobrą odpowiedź.</h3>
+    <ol class="opcje">
+      <li><span class="lit">A</span> «opcja»</li>
+      <li><span class="lit">B</span> «opcja»</li>
+      <li><span class="lit">C</span> «opcja»</li>
+    </ol>
+  </section>
+
+  <section class="zadanie" data-id="Z3" data-wymaganie="«ID-wymagania»">
+    <h3>3. «Polecenie.» Obliczenia zapisz w kratkach.</h3>
+    <div class="kratka k4"></div>
+    <p>Odpowiedź: <span class="okienko szerokie"></span></p>
+  </section>
+
+  <p class="koniec">Odpowiedzi ma rodzic. Najpierw spróbuj «sam / sama», potem sprawdźcie razem.</p>
+</main>
+
+<!--
+  WZÓR ODPOWIEDZI (odpowiedzi.html, wydruk tylko dla rodzica). Skopiuj cały ten plik, zostaw <head> ze stylem,
+  w <body> zostaw ramkę „tylko-ekran”, a <main class="kartka">…</main> zastąp tym (bez znaków komentarza):
+
+<main class="kartka dla-rodzica">
+  <header class="naglowek">
+    <div class="dane">Tylko dla rodzica · odpowiedzi do karty wyjaśnienia · «Przedmiot» · klasa «4»</div>
+    <h1>«Temat»</h1>
+  </header>
+
+  <h2 class="dzial">Odpowiedzi do „Sprawdź się”</h2>
+  <section class="odpowiedz">
+    <p><b>1.</b> <span class="wynik">«odpowiedź»</span> – «krótko, jak do tego dojść»</p>
+    <p class="wymaganie"><code>«ID-wymagania»</code> «po ludzku z wiedza/»</p>
+  </section>
+  (tak samo 2. i 3.)
+
+  <h2 class="dzial">Jak to powiedzieć przy stole</h2>
+  <ul class="lista">
+    <li>«Pytanie naprowadzające, np. Na ile równych części podzielono…?»</li>
+    <li>«Drugie pytanie, potem trzecie (3–5 pytań, od łatwego).»</li>
+  </ul>
+
+  <h2 class="dzial">Czego nie mówić</h2>
+  <ul class="lista">
+    <li>«Skrót albo sztuczka, która myli, np. „ułamek to dwie liczby z kreską” zamiast „część całości”.»</li>
+  </ul>
+
+  <h2 class="dzial">Typowe błędy</h2>
+  <ul class="lista">
+    <li>«Błąd z pola „typowe błędy” w wiedza/ i jak go rozpoznać w zeszycie.»</li>
+  </ul>
+
+  <p class="wymaganie">Wymagania: <code>«ID»</code> «po ludzku». Podstawa: «akt z nagłówka pliku wiedza/».</p>
+</main>
+-->
+</body>
+</html>

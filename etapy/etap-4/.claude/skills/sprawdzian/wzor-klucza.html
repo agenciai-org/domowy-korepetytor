@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  WZÓR KLUCZA (dla rodzica). Polecenie /sprawdzian kopiuje ten plik do materialy/<sprawa>/klucz.html.
+  - Styl zostaje bez zmian. Podmień «…». Imienia dziecka nie wpisuj.
+  - Tabela „Szybkie sprawdzanie”: jeden wiersz na zadanie, odpowiedź w zapisie z rodzaje-zadan.md
+    (litera, „P; F; P”, „1C; 2A; 3B”, okienka po średniku, ułamek 3/4).
+  - Karta zadania: odpowiedź, za co punkty (stały schemat), rozwiązanie krok po kroku, wymaganie
+    (identyfikator i „po ludzku” z pliku w wiedza/), typowy błąd i co wtedy ćwiczyć.
+  - „Do decyzji rodzica”: zadania otwarte i wszystko, czego kontrola nie rozstrzygnęła (z kontrola.md).
+  - „Kontrola”: wynik sprawdzającego jednym–dwoma zdaniami. Bez sprawdzającego napisz wprost,
+    że wydruk nie był niezależnie sprawdzony.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klucz: «temat»</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm; }
+  @page { @bottom-right { content: "Klucz «RRRR-MM-DD-temat» · str. " counter(page); font: 8pt system-ui, sans-serif; color: #777; } }
+  :root { --kolor: #7c2d12; --szary: #6b7280; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.5pt;
+         line-height: 1.38; color: #111; }
+  .kartka { max-width: 180mm; margin: 0 auto; }
+  @media screen {
+    body { background: #e5e7eb; }
+    .kartka { width: 210mm; max-width: none; min-height: 297mm; margin: 8mm auto; padding: 14mm 15mm 16mm;
+              background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+    .tylko-ekran { max-width: 210mm; margin: 6mm auto 0; padding: 3mm 5mm; background: #fff8db;
+                   border: 1px solid #e6d58a; border-radius: 3mm; font-size: 11pt; }
+  }
+  @media print { .tylko-ekran { display: none; } }
+
+  .naglowek { border-bottom: 2px solid var(--kolor); padding-bottom: 3mm; margin-bottom: 5mm; }
+  .naglowek .znak { display: inline-block; background: var(--kolor); color: #fff; font-weight: 700; font-size: 9pt;
+                    padding: .6mm 2.5mm; border-radius: 1.5mm; letter-spacing: .03em; }
+  .naglowek h1 { margin: 1.5mm 0 0; font-size: 1.5em; color: var(--kolor); line-height: 1.2; }
+  .naglowek .dane { color: var(--szary); margin-top: 1mm; }
+  .naglowek .kod { float: right; font-size: 8pt; color: var(--szary); }
+
+  h2 { font-size: 1.1em; color: var(--kolor); margin: 6mm 0 2mm; }
+  table.szybko { border-collapse: collapse; width: 100%; }
+  table.szybko th, table.szybko td { border: 1px solid #c9ced6; padding: 1.4mm 2.5mm; text-align: left; vertical-align: top; }
+  table.szybko th { background: #f6efe9; font-size: .9em; }
+  table.szybko td.p { text-align: center; width: 18mm; white-space: nowrap; }
+  table.szybko td.z { width: 16mm; font-weight: 700; }
+  table.szybko tr.suma td { font-weight: 700; background: #faf7f4; }
+
+  .zad { break-inside: avoid; page-break-inside: avoid; border: 1px solid #d6d9de; border-left: 4px solid var(--kolor);
+         border-radius: 2mm; padding: 2mm 3.5mm; margin: 0 0 3mm; }
+  .zad h3 { margin: 0 0 1.5mm; font-size: 1em; display: flex; justify-content: space-between; gap: 4mm; }
+  .zad h3 span { font-weight: normal; color: var(--szary); white-space: nowrap; }
+  .zad dl { display: grid; grid-template-columns: 28mm 1fr; gap: .6mm 3mm; margin: 0; }
+  .zad dt { font-weight: 600; color: #374151; }
+  .zad dd { margin: 0; }
+  .zad .id { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; }
+
+  .ul { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+        line-height: 1.1; margin: 0 .1em; }
+  .ul > :last-child { border-top: 1.3px solid currentColor; padding-top: .3mm; align-self: stretch; text-align: center; }
+
+  .ramka { break-inside: avoid; page-break-inside: avoid; border-radius: 2mm; padding: 3mm 4mm; margin: 4mm 0; }
+  .ramka h2 { margin: 0 0 1.5mm; }
+  .ramka ul { margin: 0; padding-left: 5mm; }
+  .decyzja { background: #fff7ed; border: 1px solid #fdba74; }
+  .kontrola { background: #f0f7f1; border: 1px solid #9fd3a9; }
+  .kontrola.brak { background: #fef2f2; border-color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<div class="tylko-ekran">To jest klucz dla rodzica: nie dawaj go dziecku. Wydruk: <b>Ctrl+P</b> (Mac: <b>Cmd+P</b>).</div>
+
+<main class="kartka">
+  <header class="naglowek">
+    <span class="kod">nr «RRRR-MM-DD-temat»</span>
+    <span class="znak">TYLKO DLA RODZICA</span>
+    <h1>Klucz: «temat»</h1>
+    <div class="dane">«Przedmiot» · klasa «4» · «30» minut · razem «20» p. · plik wymagań: «wiedza/…md»</div>
+  </header>
+
+  <h2>Szybkie sprawdzanie</h2>
+  <table class="szybko">
+    <tr><th>Zadanie</th><th>Odpowiedź</th><th>Punkty</th></tr>
+    <tr><td class="z">Z1</td><td>«B»</td><td class="p">1</td></tr>
+    <tr><td class="z">Z2</td><td>«P; F; P»</td><td class="p">3</td></tr>
+    <tr><td class="z">Z3</td><td>«2; 56»</td><td class="p">2</td></tr>
+    <tr class="suma"><td colspan="2">Razem</td><td class="p">«20»</td></tr>
+  </table>
+
+  <h2>Zadanie po zadaniu</h2>
+
+  <section class="zad" data-id="Z1">
+    <h3>Z1 (zadanie 1) <span>«1» p.</span></h3>
+    <dl>
+      <dt>Odpowiedź</dt><dd>«B»</dd>
+      <dt>Punkty</dt><dd>«1 p. za dobrą literę. Dwie zaznaczone litery: 0 p.»</dd>
+      <dt>Rozwiązanie</dt><dd>«Krok po kroku, tak żeby rodzic mógł wytłumaczyć błąd. Każdy krok w nowej linii.»</dd>
+      <dt>Wymaganie</dt><dd><span class="id">«ID»</span> — «po ludzku, z pliku w wiedza/»</dd>
+      <dt>Typowy błąd</dt><dd>«Wybrana opcja C: … (z jakiego błędu się bierze).» Co ćwiczyć: «konkretnie, np. 5 przykładów dziennie».</dd>
+    </dl>
+  </section>
+
+  <!-- … kolejne zadania tak samo … -->
+
+  <section class="ramka decyzja">
+    <h2>Do decyzji rodzica</h2>
+    <ul>
+      <li>«Z7: zadanie otwarte. Propozycja: 1 p. za …, 1 p. za … . Decydujesz Ty.»</li>
+      <li>«Albo: Nic — wszystkie zadania mają jedną dobrą odpowiedź.»</li>
+    </ul>
+  </section>
+
+  <section class="ramka kontrola">
+    <h2>Kontrola</h2>
+    <p>«Sprawdzający rozwiązał sprawdzian bez klucza: zgodność w 7 z 7 zadań zamkniętych. Poprawiono: Z4 (polecenie
+      było niejasne). Szczegóły: kontrola.md.»</p>
+  </section>
+  <!-- Bez sprawdzającego zamień powyższą ramkę na:
+  <section class="ramka kontrola brak"><h2>Kontrola</h2><p>Ten wydruk nie był niezależnie sprawdzony
+  (w pracowni nie ma sprawdzającego). Rozwiąż go sam, zanim dasz dziecku.</p></section> -->
+</main>
+</body>
+</html>
