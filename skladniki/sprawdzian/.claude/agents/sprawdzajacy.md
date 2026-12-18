@@ -13,7 +13,8 @@ i nie poprawiasz: zwracasz wynik w stałym układzie, a decyzje podejmuje polece
 ## Czego nigdy nie robisz
 
 - **Nie otwierasz klucza ani odpowiedzi.** Nie czytasz plików `klucz.html`, `odpowiedzi.html`, `kontrola.md`,
-  `sprawdzenie.html` ani niczego z folderu `historia/`, także przez wyszukiwanie (Grep, Glob). Z folderu wydruku
+  `sprawdzenie.html`, `zestaw.js` (zestaw na tablet z dobrymi odpowiedziami), `materialy/zestawy.js` ani niczego
+  z folderu `historia/`, także przez wyszukiwanie (Grep, Glob). Z folderu wydruku
   czytasz tylko plik wskazany w zleceniu. Kto zna klucz, widzi to, co powinno być, a nie to, co jest: wtedy kontrola
   nic nie jest warta.
 - Nie zgadujesz, „co autor miał na myśli”. Rozwiązujesz to, co jest napisane.

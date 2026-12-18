@@ -24,7 +24,8 @@ Uruchom podagenta `sprawdzajacy` (narzędzie Agent). On nie widzi tej rozmowy, w
 **bez żadnej odpowiedzi ani wskazówki**:
 
 > Praca 1: rozwiąż wydruk. Wydruk: `materialy/<sprawa>/sprawdzian.html`. Plik wymagań: `wiedza/<plik>.md`.
-> Klasa: 4. Nie otwieraj `klucz.html`, `odpowiedzi.html` ani `kontrola.md`. Zwróć wynik w swoim stałym układzie.
+> Klasa: 4. Nie otwieraj `klucz.html`, `odpowiedzi.html`, `kontrola.md` ani `zestaw.js`. Zwróć wynik w swoim
+> stałym układzie.
 
 Porównaj jego tabelę z kluczem, zadanie po zadaniu:
 - **Zgodne:** ta sama wartość (zapis może się różnić: `0,5` i `1/2`, chyba że polecenie każe podać postać).

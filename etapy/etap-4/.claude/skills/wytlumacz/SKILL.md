@@ -58,7 +58,8 @@ To polecenie z teczką. W tym folderze leżą:
    - „Sprawdź się”: dokładnie trzy zadania z jedną dobrą odpowiedzią, od najłatwiejszego, na innych liczbach
      i przykładach niż w krokach; przy każdym `data-id` (`Z1`–`Z3`) i `data-wymaganie`.
    Klasy 1–3: `<body class="kl1-3">`. Kod wydruku w `@page` = nazwa folderu. Usuń komentarze wzoru i nieużyte
-   przykłady (rysunek, okienka). Styl zostaw bez zmian.
+   przykłady (rysunek, okienka). Styl zostaw bez zmian. Karta ma się zmieścić na 2 stronach A4: kroków raczej
+   mniej, rysunki małe.
 4. Przeczytaj kartę jak dziecko, które tematu nie zna: czy każde słowo było wcześniej wyjaśnione i czy przykład nie
    używa czegoś, czego karta nie tłumaczy. Policz jeszcze raz każdy rachunek.
 
@@ -80,8 +81,9 @@ Sprawdź, czy jest `.claude/agents/sprawdzajacy.md`.
   `odpowiedzi.html` ani `kontrola.md`. Zwróć wynik w swoim stałym układzie.” Porównaj jego odpowiedzi z
   `odpowiedzi.html`. Rozbieżność albo uwaga (niejasne, dwie dobre odpowiedzi, spoza wymagań, za trudne): policz
   zadanie jeszcze raz, popraw kartę albo odpowiedzi i zleć jedną ponowną kontrolę tylko tego zadania. Po drugiej
-  rozbieżności wymień zadanie na prostsze z tego samego wymagania i powiedz o tym rodzicowi. Zapisz `kontrola.md`:
-  odpowiedzi sprawdzającego, zgodność, co poprawiono.
+  rozbieżności **usuń zadanie** z karty i z odpowiedzi (nowego nie dopisujesz, bo nie przeszłoby kontroli):
+  „Sprawdź się” ma wtedy dwa pytania. Powiedz o tym rodzicowi z powodem; zadanie trafia do „do decyzji rodzica”
+  w `kontrola.md`. Zapisz `kontrola.md`: odpowiedzi sprawdzającego, zgodność, co poprawiono, co wypadło.
 - **Nie ma:** nie udawaj kontroli. Powiedz rodzicowi wprost, że karta nie była niezależnie sprawdzona (sprawdzający
   powstaje w module 2), i nie twórz `kontrola.md`.
 
@@ -94,6 +96,7 @@ Otwórz oba pliki w przeglądarce systemowej, każdy osobno (nie w podglądzie a
 Polecenie się nie wykona (np. „Deny”): powiedz, jak otworzyć plik samemu (folder pracowni w Finderze albo
 w Eksploratorze plików, `materialy`, folder sprawy, dwuklik na pliku).
 
-Podsumowanie w 3–5 zdaniach: co tłumaczy karta (wymagania), ile stron, jaki motyw, wynik kontroli (albo że jej nie
+Podsumowanie w 3–5 zdaniach: co tłumaczy karta (wymagania), ile stron (wydruku nie widzisz: podaj szacunek
+i poproś rodzica, żeby zerknął na podgląd wydruku), jaki motyw, wynik kontroli (albo że jej nie
 było), co zostało na kolejne karty. Wydruk albo PDF: Ctrl+P (Mac: Cmd+P), w oknie drukowania wyłącz „Headers and
 footers” (nagłówki i stopki). Kartki z odpowiedziami nie dawaj dziecku.

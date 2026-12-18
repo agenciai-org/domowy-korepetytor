@@ -55,9 +55,9 @@ zestawu: „Powtórka: <temat>”. Nie ma `cwiczenia.html`: pomiń ten krok.
 
 ## Krok 5. Historia i podsumowanie
 
-- Na górze `historia/<przezwisko>/prace.md` dopisz krótki wpis: data, „powtórka przygotowana”, folder, wymagania
-  (identyfikatory), czy jest zestaw na tablet. W `postepy.md`, w kolumnie „Uwagi” tych wymagań, dopisz
-  „powtórka RRRR-MM-DD”. Stanów nie zmieniaj.
+- W `historia/<przezwisko>/postepy.md`, w kolumnie „Uwagi” tych wymagań, dopisz „powtórka RRRR-MM-DD” (folder
+  powtórki). Do `prace.md` nic nie dopisujesz: to dziennik sprawdzonych prac (`historia/README.md`). Stanów nie
+  zmieniaj.
 - Podsumowanie w 3–5 zdaniach: z czego jest powtórka i dlaczego, ile zadań, czy jest zestaw na tablet; po
   zrobieniu karty sprawdź ją `/sprawdz-prace`, a wynik z tabletu wklej w `/postepy`. Wtedy historia się
   zaktualizuje.

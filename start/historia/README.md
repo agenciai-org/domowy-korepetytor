@@ -36,7 +36,11 @@ pierwszym wpisie.
 
 Wynik z tabletu (wklejony „Kopiuj wyniki” albo odczytany ze zrzutu ekranu) zapisujesz tak samo, z dopiskiem
 „tablet” i nazwą zestawu. „dobrze za 2. razem” liczysz jako dobrze, z uwagą „z podpowiedzią”; „nie zrobione” nie
-liczysz wcale (układ wyników: `materialy/README.md`, „Wyniki z tabletu”).
+liczysz wcale (układ wyników: `materialy/README.md`, „Wyniki z tabletu”). Imienia, które dziecko wpisało na
+tablecie, nie zapisujesz nigdzie: w historii jest tylko przezwisko z karty.
+
+W `prace.md` są tylko sprawdzone prace i wyniki z tabletu. Przygotowanej powtórki tu nie wpisujesz (nie jest pracą
+i nie zmienia stanów); `/powtorka` zaznacza ją w kolumnie „Uwagi” w `postepy.md`.
 
 ## Dla Claude'a: zasady stanu
 

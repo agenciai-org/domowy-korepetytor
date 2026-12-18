@@ -49,7 +49,7 @@ do odczytu według `zdjecie.md`. Każda strona osobno.
 Uruchom podagenta `odczytujacy` (narzędzie Agent). Nie widzi tej rozmowy; nie podawaj mu klucza ani odpowiedzi:
 
 > Odczytaj pracę ze zdjęć. Zdjęcia: `robocze/strona-1.jpg`, `robocze/strona-2.jpg`. Wydruk:
-> `materialy/<sprawa>/sprawdzian.html`. Nie otwieraj `klucz.html`, `odpowiedzi.html` ani `kontrola.md`.
+> `materialy/<sprawa>/sprawdzian.html`. Nie otwieraj `klucz.html`, `odpowiedzi.html`, `kontrola.md` ani `zestaw.js`.
 > Zwróć wynik w swoim stałym układzie.
 
 Zdjęcie według niego nieczytelne albo ucięte: poproś rodzica o nowe i powtórz odczyt.

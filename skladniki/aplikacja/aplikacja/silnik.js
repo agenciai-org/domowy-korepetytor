@@ -967,7 +967,6 @@
     const linie = [
       "Wyniki z aplikacji ćwiczeń (Domowy korepetytor)",
       "Zestaw: " + s.tytul + " (" + s.zestaw + ")" + (s.klasa ? ", klasa " + s.klasa : ""),
-      "Imię na urządzeniu: " + (s.imie || "(nie podano)"),
       "Data: " + dataICzas(s.start) + ", czas: " + czasTrwania(s) + (s.przerwane ? ", przerwane po przerwie" : s.koniec ? "" : ", w trakcie"),
       "Wynik: " + (l.dobrze1 + l.dobrze2) + " z " + n + " dobrze (" + l.dobrze1 + " za 1. razem, " + l.dobrze2 +
         " za 2. razem), błędy: " + l.blad + ", nie zrobione: " + l.brak,

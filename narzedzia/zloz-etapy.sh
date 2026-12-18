@@ -126,6 +126,15 @@ for e in "$TMP"/etapy/*; do
     head -1 "$f" | grep -q '^---$' || blad "$n: /$p: SKILL.md bez nagłówka (frontmatter)"
     grep -q '^name:' "$f" || blad "$n: /$p: brak pola name"
     grep -q '^description:' "$f" || blad "$n: /$p: brak pola description"
+    # YAML: wartość bez cudzysłowu nie może mieć „: ” (dwukropka ze spacją), inaczej nagłówek się nie wczyta
+    grep -E '^(description|argument-hint|name):' "$f" | sed -E 's/^[a-z-]+: //' | grep -v '^"' | grep -q ': ' &&
+      blad "$n: /$p: w nagłówku jest „: ” w wartości bez cudzysłowu (YAML)"
+    # wzory wydruków: jeden dokument HTML w pliku (sklejone pliki psują styl i @page)
+    for w in "$t"/wzor-*.html; do
+      [ -f "$w" ] || continue
+      [ "$(grep -o '<html' "$w" | wc -l | tr -d ' ')" = 1 ] && [ "$(grep -o '<title' "$w" | wc -l | tr -d ' ')" = 1 ] ||
+        blad "$n: /$p: $(basename "$w") ma więcej niż jeden <html> albo <title>"
+    done
     # odwołania do plików teczki: `nazwa.md` albo `wzor-….html` bez ścieżki
     for r in $(grep -oE '`[A-Za-z0-9._-]+\.(md|html)`' "$f" | tr -d '`' | sort -u); do
       case "$NIE_TECZKA" in *" $r "*) continue ;; esac
@@ -143,6 +152,8 @@ for e in "$TMP"/etapy/*; do
     [ -f "$f" ] || continue
     head -1 "$f" | grep -q '^---$' && grep -q '^name:' "$f" && grep -q '^description:' "$f" ||
       blad "$n: podagent $(basename "$f"): niepełny nagłówek (name, description)"
+    grep -E '^(description|name|tools):' "$f" | sed -E 's/^[a-z-]+: //' | grep -v '^"' | grep -q ': ' &&
+      blad "$n: podagent $(basename "$f"): w nagłówku jest „: ” w wartości bez cudzysłowu (YAML)"
   done
 done
 

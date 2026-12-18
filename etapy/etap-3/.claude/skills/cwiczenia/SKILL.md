@@ -52,6 +52,9 @@ pola „po ludzku”, „typowe błędy”, „typy zadań”.
      „Dla chętnych” (1–2 zadania). Liczba zadań z `jezyk-dla-wieku.md` (zwykle trochę więcej niż w sprawdzianie).
    - Podpowiedź (jedno zdanie) tylko przy trudniejszych zadaniach; pasuje do wszystkich przykładów zadania.
    - Zadanie otwarte najwyżej jedno: karta ma dać szybkie „dobrze / jeszcze nie”.
+   - **Najwyżej 2 strony A4.** Policz wysokość z budżetu strony w `rodzaje-zadan.md`, zanim zapiszesz plik; za
+     dużo: mniej zadań „Jak na sprawdzianie” albo mniejsze kratki. Ostatnie zadanie zostaw razem z „Jak mi
+     poszło?” w `<div class="koniec-karty">`, jak we wzorze.
    - Przy każdym zadaniu `data-id` (`Z1`…) i `data-wymaganie`. Klasy 1–3: `<body class="kl1-3">`.
 4. Skopiuj `wzor-odpowiedzi.html` jako `odpowiedzi.html`: szybka tabela, przy zadaniu odpowiedź, jak pomóc
    (pytanie naprowadzające), wymaganie, typowy błąd i co ćwiczyć; „Przed sprawdzianem przećwicz”.

@@ -38,8 +38,9 @@ sprawdzający i `/sprawdz-prace`.
   kresce”). Słowa i liczba zadań dla wieku: `jezyk-dla-wieku.md`.
 - **Kolejność:** od łatwych do trudniejszych; pierwsze zadanie ma dać dziecku pewność.
 - **Strony:** zadanie nie dzieli się między strony (robi to styl wzoru), więc duże zadanie na dole strony zostawia
-  pustą przestrzeń. Sprawdzian zwykle 2 strony A4, najwyżej 3; karta ćwiczeń 1–2. Kratka na obliczenia: `k4` albo
-  `k6`; `k8` i `k10` tylko przy dłuższym rachunku. Wydruku nie widzisz, więc policz z budżetu niżej.
+  pustą przestrzeń. Sprawdzian zwykle 2 strony A4, najwyżej 3; **karta ćwiczeń najwyżej 2 strony** (trzecia
+  kartka to marnowanie papieru i zniechęca dziecko). Kratka na obliczenia: `k4` albo `k6`; `k8` i `k10` tylko przy
+  dłuższym rachunku. Wydruku nie widzisz, więc policz z budżetu niżej.
 
 ## Budżet strony (klasy 4–8; klasy 1–3 około 1,3 raza więcej)
 
@@ -55,11 +56,17 @@ Strona A4 mieści około 265 mm. Zmierzone na wzorze (z odstępem po zadaniu):
 | oś liczbowa z odpowiedzią | 64 |
 | zadanie tekstowe z kratką `k6` i zdaniem odpowiedzi | 75 |
 | otwarte z 3 liniami | 62 |
+| nagłówek karty ćwiczeń | 35 |
 | „Przypomnij sobie” na karcie ćwiczeń | 45 |
+| napis poziomu („Rozgrzewka”…) | 10 |
+| podpowiedź pod poleceniem | 10 |
+| „Jak mi poszło?” (stoi razem z ostatnim zadaniem) | 20 |
 
 Dodaj wysokości zadań po kolei; zadanie, które nie mieści się w reszcie strony, zaczyna nową. Na końcu strony
 zostaje więcej niż ok. 50 mm, a ostatnia strona ma jedno zadanie: zamień miejscami dwa zadania o podobnej
-trudności albo zmniejsz kratkę.
+trudności albo zmniejsz kratkę. Karta ćwiczeń z sumą powyżej ok. 520 mm nie zmieści się na 2 stronach: usuń
+zadanie z poziomu „Jak na sprawdzianie” albo zmniejsz kratki, zanim zapiszesz plik. Samoocena („Jak mi poszło?”)
+nigdy nie stoi sama na stronie: we wzorze jest razem z ostatnim zadaniem w `<div class="koniec-karty">`.
 
 ## Zapis w HTML
 

@@ -33,7 +33,8 @@ Rodzic wkleił tekst z „Kopiuj wyniki” albo dołączył zrzut ekranu „Dla 
    czy po wyjaśnieniu). Niewyraźne na zrzucie: `[?]` i zapytaj; nie zgaduj.
 2. Znajdź zestaw w `materialy/` (folder o nazwie z `id` zestawu), żeby mieć temat i wymagania.
 3. Zapisz wpis na górze `prace.md` z dopiskiem „tablet” i zaktualizuj wiersze tych wymagań w `postepy.md`
-   według zasad stanu. Dobrze dopiero po wyjaśnieniu liczy się jako błąd. Plików nie ma: utwórz je.
+   według zasad stanu (`historia/README.md`): „dobrze za 2. razem” (po wyjaśnieniu) liczysz jako dobrze, z uwagą
+   „z podpowiedzią”; „nie zrobione” nie liczysz. Imienia z tabletu nie zapisujesz. Plików nie ma: utwórz je.
 
 ## Krok 3. Przeczytaj historię
 

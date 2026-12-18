@@ -1,6 +1,6 @@
 ---
 name: przywroc-etap
-description: Koło ratunkowe – wstawia gotowy etap kursu (1, 2, 3, 4 albo gotowe): polecenia, sprawdzającego, pliki wymagań, a na końcu aplikację ćwiczeń. Najpierw robi kopię; karty dziecka, wydruków, zdjęć, historii ani Twoich poleceń nie rusza. Działa też, gdy napiszesz „moduł nie wyszedł”, „wróć do etapu”, „przywróć etap 2”, „wstaw gotowy etap”, „daj mi gotowego sprawdzającego”, „daj mi gotową aplikację ćwiczeń”. Nie do samodzielnej budowy.
+description: Koło ratunkowe – wstawia gotowy etap kursu (1, 2, 3, 4 albo gotowe) – polecenia, sprawdzającego, pliki wymagań, a na końcu aplikację ćwiczeń. Najpierw robi kopię; karty dziecka, wydruków, zdjęć, historii ani Twoich poleceń nie rusza. Działa też, gdy napiszesz „moduł nie wyszedł”, „wróć do etapu”, „przywróć etap 2”, „wstaw gotowy etap”, „daj mi gotowego sprawdzającego”, „daj mi gotową aplikację ćwiczeń”. Nie do samodzielnej budowy.
 argument-hint: "[1 | 2 | 3 | 4 | gotowe]"
 ---
 

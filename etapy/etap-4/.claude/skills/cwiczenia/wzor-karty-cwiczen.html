@@ -9,27 +9,14 @@
   - Podpowiedź (jedno zdanie, naprowadza, nie podaje wyniku) tylko przy trudniejszych zadaniach.
   - Rodzaje zadań i ich HTML: rodzaje-zadan.md (te same co w sprawdzianie). Zadanie = <section class="zadanie"
     data-id="Z1" data-wymaganie="…">; numer na kartce = identyfikator.
+  - Najwyżej 2 strony A4 (budżet strony: rodzaje-zadan.md). Ostatnie zadanie i „Jak mi poszło?” stoją razem
+    w <div class="koniec-karty">, żeby samoocena nie została sama na nowej stronie.
 -->
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ćwiczenia: «temat»</title>
-<style>) zostaje bez zmian. Klasy 1–3: <body class="kl1-3"> (większe litery i okienka),
-    klasy 4–8: <body class="kl4-8">.
-  - Podmień wszystko w nawiasach «…». Imienia dziecka NIE wpisuj: dziecko pisze je ręcznie.
-  - Zadania od łatwych do trudniejszych. Każde zadanie to <section class="zadanie" data-id="Z1" data-wymaganie="…">.
-    Numer na kartce („Zadanie 1”) = identyfikator Z1. Punkty przy zadaniu = punkty z klucza.
-  - Rodzaje zadań i ich wygląd: rodzaje-zadan.md. Niżej jest po jednym przykładzie każdego rodzaju:
-    zostaw tylko te, których używasz, i wpisz własną treść.
-  - Kod wydruku («RRRR-MM-DD-temat», ta sama nazwa co folder) stoi w nagłówku i w @page: po nim
-    /sprawdz-prace znajdzie klucz do zdjęcia kartki.
--->
-<html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprawdzian: «temat»</title>
 <style>
   @page { size: A4; margin: 14mm 15mm 16mm; }
   @page { @bottom-right { content: "«RRRR-MM-DD-temat» · str. " counter(page); font: 8pt system-ui, sans-serif; color: #777; } }
@@ -132,7 +119,8 @@
   .podpowiedz { font-size: .9em; color: #374151; border-left: 3px solid #f2c94c; padding: .5mm 0 .5mm 3mm;
                 margin: 1mm 0 2mm; }
   .podpowiedz b { color: #92400e; }
-  .jak-poszlo { break-inside: avoid; margin-top: 8mm; border-top: 1.5px dashed #9ca3af; padding-top: 3mm;
+  .koniec-karty { break-inside: avoid; page-break-inside: avoid; }
+  .jak-poszlo { break-inside: avoid; margin-top: 4mm; border-top: 1.5px dashed #9ca3af; padding-top: 3mm;
                 display: flex; flex-wrap: wrap; align-items: center; gap: 3mm 8mm; }
   .jak-poszlo span.wybor { border: 1.5px solid #6b7280; border-radius: 6mm; padding: 1mm 4mm; }
 </style>
@@ -185,17 +173,19 @@
 
   <div class="poziom">Dla chętnych</div>
 
-  <section class="zadanie" data-id="Z3" data-wymaganie="«ID-wymagania»">
-    <h2>Zadanie 3.</h2>
-    <p>«Treść zadania tekstowego.» Obliczenia zapisz w kratkach.</p>
-    <p class="podpowiedz"><b>Podpowiedź:</b> «jedno zdanie, które naprowadza, ale nie podaje wyniku»</p>
-    <div class="kratka k6"></div>
-    <p class="odp">«Zdanie odpowiedzi z okienkiem:» <span class="okienko"></span> «jednostka».</p>
-  </section>
+  <div class="koniec-karty">
+    <section class="zadanie" data-id="Z3" data-wymaganie="«ID-wymagania»">
+      <h2>Zadanie 3.</h2>
+      <p>«Treść zadania tekstowego.» Obliczenia zapisz w kratkach.</p>
+      <p class="podpowiedz"><b>Podpowiedź:</b> «jedno zdanie, które naprowadza, ale nie podaje wyniku»</p>
+      <div class="kratka k6"></div>
+      <p class="odp">«Zdanie odpowiedzi z okienkiem:» <span class="okienko"></span> «jednostka».</p>
+    </section>
 
-  <div class="jak-poszlo">
-    <b>Jak mi poszło?</b> Otocz kółkiem:
-    <span class="wybor">łatwe</span> <span class="wybor">w sam raz</span> <span class="wybor">trudne</span>
+    <div class="jak-poszlo">
+      <b>Jak mi poszło?</b> Otocz kółkiem:
+      <span class="wybor">łatwe</span> <span class="wybor">w sam raz</span> <span class="wybor">trudne</span>
+    </div>
   </div>
 </main>
 </body>

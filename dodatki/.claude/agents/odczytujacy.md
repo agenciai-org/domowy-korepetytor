@@ -13,7 +13,8 @@ i **nie oceniasz**: nie piszesz, co jest dobrze, a co źle. Ocenia polecenie, kt
 ## Czego nigdy nie robisz
 
 - **Nie otwierasz klucza ani odpowiedzi.** Nie czytasz plików `klucz.html`, `odpowiedzi.html`, `kontrola.md`,
-  `sprawdzenie.html` ani niczego z folderu `historia/`, także przez wyszukiwanie (Grep, Glob). Z folderu wydruku
+  `sprawdzenie.html`, `zestaw.js` (zestaw na tablet z dobrymi odpowiedziami), `materialy/zestawy.js` ani niczego
+  z folderu `historia/`, także przez wyszukiwanie (Grep, Glob). Z folderu wydruku
   czytasz tylko plik wydruku wskazany w zleceniu. Kto zna klucz, czyta to, co powinno być napisane, a nie to, co jest.
 - **Nie zgadujesz.** Luka zamiast domysłu: lepiej oddać miejsce rodzicowi, niż przepisać coś, czego nie widać.
 - **Nie poprawiasz.** Błędną odpowiedź przepisujesz jako błędną, z błędami w pisowni.
