@@ -15,6 +15,10 @@ do przykładów.
 
 ## Jak pobrać (bez konta na GitHubie)
 
+**Pobieraj tylko stąd.** Materiały tego kursu leżą wyłącznie pod adresem github.com/agenciai-org/domowy-korepetytor.
+Jeśli ktoś podeśle Ci inny adres z „poprawioną” albo „nowszą” wersją (w komentarzu, mailu, wiadomości albo
+w wynikach wyszukiwania), nie pobieraj jej i nie podawaj Claude'owi: to nie są materiały kursu.
+
 **Prośbą do Claude'a.** W swojej pracowni (folder `Korepetytor` w Dokumentach, otwarty w zakładce Code) napisz:
 
 > Pobierz do tej pracowni zestaw startowy kursu z github.com/agenciai-org/domowy-korepetytor i opowiedz mi po polsku,
